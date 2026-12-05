@@ -645,6 +645,65 @@ a.ink-card:hover {
 	--color-secondary-content: light-dark(#ffffff, #06292f);
 }
 
+/* Home page: one panel per subject, each in its own design language
+   (docs/design-language). Scoped to the panel, unlike .theme-ask above, so both
+   can share a page. Dark values are ours; the documents only give light ones. */
+.home-subject {
+	background-color: var(--color-base-200);
+	color: var(--color-base-content);
+	border: 1px solid var(--color-base-300);
+	border-radius: var(--radius-box);
+	font-family: var(--font-sans);
+}
+.home-math {
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-display: 'Lora', Georgia, serif;
+	--color-base-100: light-dark(#ffffff, #1a2038);
+	--color-base-200: light-dark(#faf9f6, #121729);
+	--color-base-300: light-dark(#e6e5ec, #2e3654);
+	--color-base-content: light-dark(#202b55, #f1f0fa);
+	--color-primary: light-dark(#4654a5, #b3abec);
+	--color-secondary: light-dark(#202b55, #f1f0fa);
+	--home-muted: light-dark(#667085, #aab0c4);
+	--radius-box: 1rem;
+	--radius-card: 0.75rem;
+}
+.home-ask {
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+	--color-base-100: light-dark(#ffffff, #14272c);
+	--color-base-200: light-dark(#fbfcfa, #0e1c20);
+	--color-base-300: light-dark(#d8f5ef, #24424a);
+	--color-base-content: light-dark(#12343b, #eef7f6);
+	--color-primary: light-dark(#087f8c, #70d8c5);
+	--color-secondary: light-dark(#075766, #70d8c5);
+	--home-muted: light-dark(#52616b, #a9bcc2);
+	--radius-box: 1.25rem;
+	--radius-card: 1rem;
+}
+.home-tagline {
+	color: var(--home-muted);
+}
+.home-subject .ink-card {
+	border-radius: var(--radius-card);
+}
+/* Journal cards stay flat; studio cards get soft pastel fills. */
+.home-math .ink-card {
+	box-shadow: none;
+}
+.home-math a.ink-card:hover {
+	border-color: var(--color-primary);
+}
+.home-ask li:nth-child(3n + 1) .ink-card {
+	background-color: light-dark(#d8f5ef, #17353a);
+}
+.home-ask li:nth-child(3n + 2) .ink-card {
+	background-color: light-dark(#eae3fa, #27233f);
+}
+.home-ask li:nth-child(3n) .ink-card {
+	background-color: light-dark(#dceffc, #162e40);
+}
+
 /* general usage */
 .icon {
 	display: inline;

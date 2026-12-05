@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	chapters,
 	chapterLabel,
-	chaptersByForm,
+	chaptersBySubject,
 	getChapter,
 	languagesOf,
 	localize,
@@ -29,8 +29,11 @@ describe('chapter registry', () => {
 		expect(chapterLabel(getChapter('transformasi-isometri'))).toBe('Tingkatan 2 · Bab 11');
 	});
 
-	it('groups chapters by ascending form', () => {
-		expect(chaptersByForm().map((g) => g.form)).toEqual([1, 2, 3]);
+	it('groups chapters by subject, then by ascending form', () => {
+		expect(chaptersBySubject().map((s) => [s.subject, s.forms.map((g) => g.form)])).toEqual([
+			['matematik', [1, 2]],
+			['asas-sains-komputer', [3]]
+		]);
 	});
 
 	it('throws on an unknown chapter', () => {

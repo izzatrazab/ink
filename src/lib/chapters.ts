@@ -362,11 +362,22 @@ export function chapterLabel(chapter: Chapter): string {
 	return `${t.form} ${chapter.form} · ${t.chapter} ${chapter.number}`;
 }
 
-/** Chapters grouped by form, forms and chapters in ascending order. */
-export function chaptersByForm(): { form: number; chapters: Chapter[] }[] {
-	const forms = [...new Set(chapters.map((c) => c.form))].sort((a, b) => a - b);
-	return forms.map((form) => ({
-		form,
-		chapters: chapters.filter((c) => c.form === form).sort((a, b) => a.number - b.number)
-	}));
+/** Chapters grouped by subject (in `subjectNames` order), then by form; forms and
+ *  chapters in ascending order. A subject with no chapters is left out. */
+export function chaptersBySubject(): {
+	subject: Subject;
+	forms: { form: number; chapters: Chapter[] }[];
+}[] {
+	return (Object.keys(subjectNames) as Subject[]).flatMap((subject) => {
+		const own = chapters.filter((c) => (c.subject ?? 'matematik') === subject);
+		const forms = [...new Set(own.map((c) => c.form))].sort((a, b) => a - b);
+		if (!forms.length) return [];
+		return {
+			subject,
+			forms: forms.map((form) => ({
+				form,
+				chapters: own.filter((c) => c.form === form).sort((a, b) => a.number - b.number)
+			}))
+		};
+	});
 }
