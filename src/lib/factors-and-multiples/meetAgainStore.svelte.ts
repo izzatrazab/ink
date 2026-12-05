@@ -1,16 +1,16 @@
 // The rune adapter over Meet Again's rules (meetAgain.ts): one live object per game
-// that a page reads and drives. It owns what the pure module does not — the beat
-// clock, the current Round, the score, the session's streak — and is the only place
-// that touches storage or a timer, so the rules stay framework-free. Storage is
-// injected so tests run without a browser; the clock is the global setInterval,
-// which tests fake.
+// that a page reads and drives. It holds the current Round and the beat clock, so
+// the rules stay framework-free. The clock is the global setInterval, which tests
+// fake.
+// The shared life cycle and storage come from gameSession.svelte.ts; storage is
+// injected so tests run without a browser.
 //
 // The clock is a student's choice: `slow` and `normal` tick by themselves, `step`
 // waits for "Next beat", so nobody is shut out of the game by speed. There is no
 // Round until `start()` runs on mount (a random Round drawn during server
 // rendering would not match the browser's).
 
-import { silent, type Sounds } from './sound';
+import { GameSession, type GameSessionOptions, type GameStorage } from './gameSession.svelte';
 import {
 	BEAT_MS,
 	KINDS,
@@ -41,32 +41,16 @@ export const MUTED_KEY = 'meet-again-muted';
 export const TEMPO_KEY = 'meet-again-tempo';
 export const MUSIC_KEY = 'meet-again-music';
 
-/** Where progress and the settings are kept. Both calls may throw (blocked storage); the game carries on. */
-export interface MeetAgainStorage {
-	read(key: string): string | null;
-	write(key: string, value: string): void;
-}
+export type MeetAgainStorage = GameStorage;
 
-const browserStorage: MeetAgainStorage = {
-	read: (key) => localStorage.getItem(key),
-	write: (key, value) => localStorage.setItem(key, value)
-};
-
-export interface MeetAgainOptions {
+export interface MeetAgainOptions extends GameSessionOptions {
 	rng?: Random;
-	storage?: MeetAgainStorage;
-	/** What plays on a tap or a beat. Silent unless the page passes real sounds. */
-	sounds?: Sounds;
 }
 
-class MeetAgainGame {
+class MeetAgainGame extends GameSession<Progress, RoundResult, Kind> {
 	#rng: Random;
-	#storage: MeetAgainStorage;
-	#sounds: Sounds;
 	#timer: ReturnType<typeof setInterval> | undefined;
 
-	/** Per kind: Rounds finished with no mistake. */
-	progress = $state<Progress>({});
 	kind = $state<Kind>(KINDS[0]);
 	tempo = $state<Tempo>('slow');
 	/** The Round's lights; empty until `start()`. */
@@ -76,24 +60,22 @@ class MeetAgainGame {
 	started = $state(false);
 	/** Whether a timed Round is held. */
 	paused = $state(false);
-	/** The score, once the Round is over; null while it is in play. */
-	result = $state<RoundResult | null>(null);
 	/** The last mistake, until the next meeting is caught; the page explains it. */
 	lastMistake = $state<Mistake | null>(null);
-	/** Perfect Rounds in a row this visit. */
-	streak = $state(0);
-	/** The kind this Round just unlocked, until the next Round is dealt. */
-	justUnlocked = $state<Kind | null>(null);
-	muted = $state(false);
 	/** Music mode: each light plays its own note when it blinks, so a meeting sounds as a chord. Opt-in. */
 	music = $state(false);
-	/** Whether this Round is a replay: it earns stars but does not count toward Progress. */
-	retrying = $state(false);
 
-	constructor({ rng = Math.random, storage = browserStorage, sounds = silent }: MeetAgainOptions) {
+	constructor({ rng = Math.random, ...session }: MeetAgainOptions) {
+		super(
+			{
+				progressKey: PROGRESS_KEY,
+				mutedKey: MUTED_KEY,
+				parse: parseProgress,
+				unlocked: unlockedKinds
+			},
+			session
+		);
 		this.#rng = rng;
-		this.#storage = storage;
-		this.#sounds = sounds;
 	}
 
 	readonly beat = $derived(this.play.beat);
@@ -109,19 +91,6 @@ class MeetAgainGame {
 	readonly inPlay = $derived(this.started && this.result === null);
 	/** Whether the beats come by themselves. */
 	readonly timed = $derived(BEAT_MS[this.tempo] !== null);
-
-	/** Loads saved progress and settings, and deals the first Round. Call from onMount. */
-	start() {
-		try {
-			this.progress = parseProgress(this.#storage.read(PROGRESS_KEY));
-			this.muted = this.#storage.read(MUTED_KEY) === '1';
-			this.tempo = parseTempo(this.#storage.read(TEMPO_KEY));
-			this.music = this.#storage.read(MUSIC_KEY) === '1';
-		} catch {
-			// storage blocked — progress and the settings just will not persist
-		}
-		this.#deal();
-	}
 
 	/** Starts the Round: the first beat lights at once, then the clock (if any) takes over. */
 	begin() {
@@ -146,12 +115,12 @@ class MeetAgainGame {
 		this.play = play;
 		if (outcome === 'met') {
 			this.lastMistake = null;
-			this.#sound((s) => s.success(play.met.length - 1));
+			this.sound((s) => s.success(play.met.length - 1));
 		} else {
 			this.lastMistake = { beat: play.beat, kind: 'early' };
-			this.#sound((s) => s.wrong());
+			this.sound((s) => s.wrong());
 		}
-		if (play.done) this.#finish();
+		if (play.done) this.finish();
 	}
 
 	/** Holds a timed Round, e.g. when the tab is hidden. */
@@ -167,46 +136,24 @@ class MeetAgainGame {
 		this.#run();
 	}
 
-	/** Plays the same lights again. Its stars are the student's own, but a replay does not count toward Progress or the streak. */
-	retry() {
-		this.#halt();
-		this.play = freshPlay();
-		this.started = false;
-		this.paused = false;
-		this.result = null;
-		this.lastMistake = null;
-		this.justUnlocked = null;
-		this.retrying = true;
-	}
-
-	/** Deals a fresh Round of the same kind, abandoning the one in play. */
-	next() {
-		this.#deal();
-	}
-
 	selectKind(kind: Kind) {
 		if (!this.unlocked.includes(kind) || kind === this.kind) return;
 		this.kind = kind;
-		this.#deal();
+		this.deal();
 	}
 
 	/** Changes the clock; held while a Round is in play so a Round is never half one speed. */
 	setTempo(tempo: Tempo) {
 		if (this.inPlay || tempo === this.tempo) return;
 		this.tempo = tempo;
-		this.#save(TEMPO_KEY, tempo);
+		this.save(TEMPO_KEY, tempo);
 	}
 
 	/** Switches music mode; held while a Round is in play so a Round is never half one way. */
 	setMusic(on: boolean) {
 		if (this.inPlay || on === this.music) return;
 		this.music = on;
-		this.#save(MUSIC_KEY, on ? '1' : '0');
-	}
-
-	toggleMute() {
-		this.muted = !this.muted;
-		this.#save(MUTED_KEY, this.muted ? '1' : '0');
+		this.save(MUSIC_KEY, on ? '1' : '0');
 	}
 
 	/** Ends the clock; call when the page is destroyed. */
@@ -231,53 +178,46 @@ class MeetAgainGame {
 		this.play = advance(this.round, this.play);
 		if (this.play.mistakes.length > before) {
 			this.lastMistake = this.play.mistakes[this.play.mistakes.length - 1];
-			this.#sound((s) => s.wrong());
+			this.sound((s) => s.wrong());
 		} else if (!this.play.done) {
 			if (this.music) {
-				this.lit.forEach((on, i) => on && this.#sound((s) => s.note?.(i)));
+				this.lit.forEach((on, i) => on && this.sound((s) => s.note?.(i)));
 			} else {
-				this.#sound((s) => s.tick?.());
+				this.sound((s) => s.tick?.());
 			}
 		}
-		if (this.play.done) this.#finish();
+		if (this.play.done) this.finish();
 	}
 
-	#finish() {
-		this.#halt();
-		const result = scoreRound(this.play.mistakes.length);
-		this.result = result;
-		if (!this.retrying) {
-			const before = unlockedKinds(this.progress);
-			this.progress = applyRound(this.progress, this.kind, result.mistakes);
-			this.streak = result.stars === 3 ? this.streak + 1 : 0;
-			this.justUnlocked = unlockedKinds(this.progress).find((k) => !before.includes(k)) ?? null;
-			this.#save(PROGRESS_KEY, JSON.stringify(this.progress));
-		}
-		this.#sound((s) => s.done());
+	protected loadSettings() {
+		this.tempo = parseTempo(this.read(TEMPO_KEY));
+		this.music = this.read(MUSIC_KEY) === '1';
 	}
 
-	#sound(play: (sounds: Sounds) => void) {
-		if (!this.muted) play(this.#sounds);
-	}
-
-	#save(key: string, value: string) {
-		try {
-			this.#storage.write(key, value);
-		} catch {
-			// ignore
-		}
-	}
-
-	#deal() {
-		this.#halt();
+	protected dealNew() {
 		this.round = makeRound(this.kind, this.#rng, this.round.periods);
+	}
+
+	/** Also stops the clock, so no beat from the last attempt arrives in the next. */
+	protected clearAttempt() {
+		this.#halt();
 		this.play = freshPlay();
 		this.started = false;
 		this.paused = false;
-		this.result = null;
 		this.lastMistake = null;
-		this.justUnlocked = null;
-		this.retrying = false;
+	}
+
+	protected score() {
+		return scoreRound(this.play.mistakes.length);
+	}
+
+	protected progressAfter(result: RoundResult) {
+		return applyRound(this.progress, this.kind, result.mistakes);
+	}
+
+	protected finish() {
+		this.#halt();
+		super.finish();
 	}
 }
 

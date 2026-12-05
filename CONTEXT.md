@@ -162,6 +162,10 @@ _Avoid_: Section 2.4 (it has no textbook number), activity, extra, exercise.
 The unnumbered page that lists a chapter's **Mini-games** (e.g. `/factors-and-multiples/mini-games`), with each game on its own route beneath it. Each card says how far the reader has got (primes known, levels mastered), read from the progress each game keeps in their browser. The lessons link to the games that practise them from a "Practise this in a game" box at the end of a beat.
 _Avoid_: games page, arcade.
 
+**Mini-game session**:
+One visit to one **Mini-game**: the student is dealt something to play, finishes it with stars, and moves on or takes a **Replay**. The session carries the streak of perfect finishes, what a finish unlocks, the sound setting and the progress kept in the reader's browser. It covers **Prime Hunt**, **Prime Breaker**, **Multiples Hunt** and **Meet Again**; **Fizz Buzz** and the Prime Blitz have no unlocks or Replay and are not Mini-game sessions.
+_Avoid_: game state, round (that word is **Prime Breaker**'s).
+
 **Prime Hunt**:
 The first **Mini-game**, in Factors and Multiples: a board of numbers appears and the student taps every prime. The student recalls the primes: nothing marks which numbers are prime until one is tapped. A wrong tap is called out at once and shows why the number is not prime, as a factor pair (e.g. 51 = 3 × 17). Played in three **Prime tiers**.
 _Avoid_: prime quiz, prime bingo.
