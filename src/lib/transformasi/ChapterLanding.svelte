@@ -27,7 +27,10 @@
 	<meta name="description" content="{chapterLabel(chapter)}: {chapter.title} — {t.interactive}." />
 </svelte:head>
 
-<div class="container mx-auto max-w-2xl space-y-10 px-8 py-16">
+<div
+	class="container mx-auto max-w-2xl space-y-10 px-8 py-16"
+	class:theme-ask={chapter.subject === 'asas-sains-komputer'}
+>
 	<div class="flex items-start justify-between gap-4">
 		<hgroup class="space-y-2">
 			<p class="ink-eyebrow">{chapterLabel(chapter)}</p>

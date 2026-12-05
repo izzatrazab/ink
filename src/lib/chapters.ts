@@ -5,6 +5,13 @@
 
 export type Language = 'en' | 'ms';
 
+export type Subject = 'matematik' | 'asas-sains-komputer';
+
+export const subjectNames: Record<Subject, string> = {
+	matematik: 'Matematik',
+	'asas-sains-komputer': 'Asas Sains Komputer'
+};
+
 export interface SectionMeta {
 	/** Section number as printed in the textbook, e.g. "11.2". */
 	number: string;
@@ -39,6 +46,8 @@ export interface ChapterTranslation {
 export interface Chapter {
 	/** Route segment, e.g. "transformasi-isometri" — the chapter lives at `/<slug>`. */
 	slug: string;
+	/** School subject; decides the chapter's design language. Defaults to Matematik. */
+	subject?: Subject;
 	/** Form (Tingkatan), 1–5. */
 	form: number;
 	/** Chapter (Bab) number within that form. */
@@ -200,6 +209,46 @@ export const chapters: Chapter[] = [
 				title: 'Translasi',
 				description:
 					'Bagaimana setiap titik beralih anjakan (a, b) yang sama, mengekalkan bentuk, saiz, dan orientasi.'
+			}
+		]
+	},
+	{
+		slug: 'perwakilan-data',
+		subject: 'asas-sains-komputer',
+		form: 3,
+		number: 2,
+		lang: 'ms',
+		title: 'Perwakilan Data',
+		description: 'Kriptografi: bagaimana mesej disembunyikan, dan dibaca semula.',
+		// One textbook subsection (2.1) split by its learning standards (ADR-0013).
+		sections: [
+			{
+				number: '2.1.1',
+				slug: '2-1-1',
+				title: 'Kriptografi dalam Pengkomputeran',
+				description: 'Maksud kriptografi dan mengapa ia penting.',
+				outline: ['Maksud kriptografi', 'Empat kepentingan keselamatan data']
+			},
+			{
+				number: '2.1.2',
+				slug: '2-1-2',
+				title: 'Proses Sifer',
+				description: 'Teks biasa, teks sifer dan kunci.',
+				outline: ['Penyulitan', 'Nyahsulit', 'Sifer kunci simetri dan tidak simetri']
+			},
+			{
+				number: '2.1.3',
+				slug: '2-1-3',
+				title: 'Kaedah Sifer',
+				description: 'Hasilkan dan terjemah mesej rahsia.',
+				outline: ['Reverse cipher', 'Substitution cipher', 'Transposition cipher']
+			},
+			{
+				number: '2.1.4–2.1.6',
+				slug: '2-1-4',
+				title: 'Banding, Pilih dan Cipta Sifer',
+				description: 'Sifer mana yang sesuai untuk sesuatu situasi?',
+				outline: ['Membanding kaedah sifer', 'Memilih kaedah terbaik', 'Menyelesaikan masalah']
 			}
 		]
 	}

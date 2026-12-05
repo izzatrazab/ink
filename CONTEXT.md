@@ -3,8 +3,8 @@
 An interactive web app that _teaches_ (not merely drills) Form 2 KSSM Mathematics **Chapter 11, Transformasi Isometri**, through manipulable SVG. The chapter is built one **Section** at a time: **Transformation + Congruency** (Section 11.1, the conceptual on-ramp), **Translation** (Section 11.2), and **Reflection** (Section 11.3). Rotation (11.4), combined transformations (11.5), and rotational symmetry (11.6) remain deferred — each is a new interaction model, a separate build (ADR-0008 as amended by ADR-0010).
 
 > The site now hosts more than one chapter (ADR-0011): the chapter registry in `src/lib/chapters.ts` lists them, and `/` is a chapter index. Form 1 Chapter 2, **Factors and Multiples** (`/factors-and-multiples`, written in English to follow its textbook), has Sections 2.1, 2.2 and 2.3 built plus a **Mini-games hub** (Prime Hunt, Prime Breaker, Multiples Hunt and Meet Again, ADR-0012), and offers Malay as a translation (see **Prime Breaker**:
-The second **Mini-game**, in Factors and Multiples: a **Round** hands the student a **Division ladder** to finish by tapping primes (2, 3, 5, 7, 11, 13). Every tap is judged at once by the ladder's own rules (`ladder.ts`): a prime that fits drops a new row with a chime; one that does not is refused with a buzz and the same reason the lesson gives ("180 ÷ 7 leaves 5, so 7 does not go in"). There is no hint, undo or Watch, and the prime buttons stay above the ladder so they do not move as it grows. Played in three **Break kinds**.
-_Avoid_: factor tree game, ladder game.
+> The second **Mini-game**, in Factors and Multiples: a **Round** hands the student a **Division ladder** to finish by tapping primes (2, 3, 5, 7, 11, 13). Every tap is judged at once by the ladder's own rules (`ladder.ts`): a prime that fits drops a new row with a chime; one that does not is refused with a buzz and the same reason the lesson gives ("180 ÷ 7 leaves 5, so 7 does not go in"). There is no hint, undo or Watch, and the prime buttons stay above the ladder so they do not move as it grows. Played in three **Break kinds**.
+> _Avoid_: factor tree game, ladder game.
 
 **Round**:
 One ladder in **Prime Breaker**: a start row dealt for a **Break kind**, finished when the ladder's own rule says it is done (every number is 1; for HCF, when no prime goes into every number). Untimed, scored 1–3 stars by mistakes (none, one, more); tapping the same refused prime again on the same rung counts once. A perfect Round earns confetti. A Round with no mistake is a **clean Round**.
@@ -205,6 +205,18 @@ _Avoid_: input, seed, initial values.
 **Watch**:
 The scripted run of a **Division ladder** (or the side-by-side HCF and LCM ladders), which takes one rung at a time on its own, narrating each. It takes the same step the "Hint" would suggest — the smallest prime the ladder accepts.
 _Avoid_: autoplay, animation, demo.
+
+## Perwakilan Data (Asas Sains Komputer, Form 3)
+
+**Plaintext** (_Teks biasa_) is the readable message; **Ciphertext** (_Teks sifer_) is its disguised form.
+
+**Encryption** (_Penyulitan_) turns plaintext into ciphertext; **Decryption** (_Nyahsulit_) turns it back.
+
+**Cipher** (_Sifer_):
+The pair of algorithms that encrypt and decrypt. The textbook keeps the English method names (_Reverse cipher_, _Caesar Cipher_).
+
+**Key** (_Kunci_):
+What a **Cipher** needs besides the message. For Caesar it is the shift K, and K = 5 turns A into V (the textbook's direction, ADR-0013).
 
 ## Relationships
 

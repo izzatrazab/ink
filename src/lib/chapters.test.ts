@@ -30,7 +30,7 @@ describe('chapter registry', () => {
 	});
 
 	it('groups chapters by ascending form', () => {
-		expect(chaptersByForm().map((g) => g.form)).toEqual([1, 2]);
+		expect(chaptersByForm().map((g) => g.form)).toEqual([1, 2, 3]);
 	});
 
 	it('throws on an unknown chapter', () => {

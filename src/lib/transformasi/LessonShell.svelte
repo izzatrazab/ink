@@ -52,7 +52,10 @@
 	<meta name="description" content={description} />
 </svelte:head>
 
-<div class="ink-lesson container mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-8 sm:py-16">
+<div
+	class="ink-lesson container mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-8 sm:py-16"
+	class:theme-ask={chapterMeta.subject === 'asas-sains-komputer'}
+>
 	<div class="flex items-start justify-between gap-4">
 		<div class="space-y-3">
 			<a href={chapterHref(chapterMeta)} class="btn btn-ghost btn-sm -ml-3">{t.allSections}</a>

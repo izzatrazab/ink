@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { chapterHref, chapterLabel, chaptersByForm } from '$lib/chapters';
+	import { chapterHref, chapterLabel, chaptersByForm, subjectNames } from '$lib/chapters';
 	import { reader } from '$lib/language.svelte';
 </script>
 
 <svelte:head>
-	<title>InK — Matematik</title>
-	<meta name="description" content="Pelajaran Matematik KSSM yang interaktif, bab demi bab." />
+	<title>InK — Pelajaran KSSM</title>
+	<meta name="description" content="Pelajaran KSSM yang interaktif, bab demi bab." />
 </svelte:head>
 
 <div class="container mx-auto max-w-2xl space-y-10 px-8 py-16">
 	<hgroup class="space-y-2">
-		<h1 class="ink-linear-gradient text-5xl font-bold">Matematik KSSM</h1>
+		<h1 class="ink-linear-gradient text-5xl font-bold">Pelajaran KSSM</h1>
 		<p class="opacity-80">Pilih bab untuk mula belajar.</p>
 	</hgroup>
 
@@ -24,7 +24,9 @@
 					{@const chapter = reader.view(base)}
 					<li>
 						<a href={chapterHref(chapter)} class="ink-card block space-y-1 p-6">
-							<span class="ink-eyebrow">{chapterLabel(chapter)}</span>
+							<span class="ink-eyebrow"
+								>{subjectNames[chapter.subject ?? 'matematik']} · {chapterLabel(chapter)}</span
+							>
 							<span class="font-display block text-xl font-bold">{chapter.title}</span>
 							<span class="block opacity-70">{chapter.description}</span>
 						</a>

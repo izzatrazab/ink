@@ -629,6 +629,22 @@ a.ink-card:hover {
 	-webkit-text-fill-color: transparent;
 }
 
+/* Asas Sains Komputer, "Creative Coding Studio" (docs/design-language). Set on
+   :root so the navbar and page background follow the chapter being read. */
+:root:has(.theme-ask) {
+	--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+	--font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--color-base-100: light-dark(#ffffff, #14272c);
+	--color-base-200: light-dark(#fbfcfa, #0e1c20);
+	--color-base-300: light-dark(#d8f5ef, #24424a);
+	--color-primary: light-dark(#087f8c, #70d8c5);
+	--color-primary-content: light-dark(#ffffff, #06292f);
+	--color-secondary: light-dark(#075766, #70b9ea);
+	--color-secondary-content: light-dark(#ffffff, #06292f);
+}
+
 /* general usage */
 .icon {
 	display: inline;
