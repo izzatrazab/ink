@@ -1,6 +1,6 @@
 # UI/UX research for an interactive maths app for secondary learners
 
-Scope: what the evidence says about colour, shape, type, diagram size, sound, motion, feedback and motivation for learners aged 12–17 (Form 1–5, KSSM). Applied to this app (SvelteKit, Tailwind 4, daisyUI 5, SVG manipulatives; chapters on Factors and Multiples and Transformasi Isometri, English and Malay).
+Scope: what the evidence says about colour, shape, type, diagram size, sound, motion, feedback and motivation for learners aged 12–17 (Form 1–5, KSSM). Applied to this app (SvelteKit, Tailwind 4, SVG manipulatives; chapters on Factors and Multiples and Transformasi Isometri, English and Malay).
 
 Date: 2026-11-21. Method: web searches, then three rounds of re-checking the claims against each other and against the learner's situation.
 

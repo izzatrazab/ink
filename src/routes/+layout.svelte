@@ -44,24 +44,17 @@
 	</div>
 	<div class="flex flex-row gap-x-4">
 		<button
-			class="swap swap-rotate size-11"
+			class="flex size-11 cursor-pointer items-center justify-center"
 			onclick={toggleTheme}
 			aria-label={darkMode
 				? 'Switch to light theme / Tukar ke tema cerah'
 				: 'Switch to dark theme / Tukar ke tema gelap'}
 		>
-			<!-- this hidden checkbox controls the state -->
-			<input type="checkbox" bind:checked={darkMode} />
-
-			<!-- sun icon -->
-			<div class="swap-off">
-				<Sun class="h-8 w-8" />
-			</div>
-
-			<!-- moon icon -->
-			<div class="swap-on">
+			{#if darkMode}
 				<Moon class="h-8 w-8" />
-			</div>
+			{:else}
+				<Sun class="h-8 w-8" />
+			{/if}
 		</button>
 
 		<a
