@@ -24,6 +24,7 @@ vite.config.ts.timestamp-*
 # workspace
 .plans
 .scratch
+.architecture-reviews
 
 # Local reference copies of the textbooks (copyrighted, not for the repo)
 docs/textbooks/
