@@ -2,11 +2,11 @@
 	import '../app.css';
 	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
-	import plusMinusSvg from '$lib/assets/plus-minus.svg';
-	import Moon from '$lib/components/icons/phosphor/Moon.svelte';
-	import Sun from '$lib/components/icons/phosphor/Sun.svelte';
-	import Github from '$lib/components/icons/Github.svelte';
-	import { reader } from '$lib/language.svelte';
+	import plusMinusSvg from '#lib/assets/plus-minus.svg';
+	import Moon from '#lib/components/icons/phosphor/Moon.svelte';
+	import Sun from '#lib/components/icons/phosphor/Sun.svelte';
+	import Github from '#lib/components/icons/Github.svelte';
+	import { reader } from '#lib/language.svelte.ts';
 
 	let { children } = $props();
 	let darkMode = $state(true);
@@ -38,9 +38,9 @@
 	class="navbar bg-base-100/90 border-base-300 sticky top-0 z-10 border-b px-4 backdrop-blur sm:px-8"
 >
 	<div class="flex-1">
-		<a class="font-display text-primary text-4xl font-bold tracking-tight" href={resolve('/')}
-			>InK</a
-		>
+		<a class="font-display text-primary text-4xl font-bold tracking-tight" href={resolve('/')}>
+			InK
+		</a>
 	</div>
 	<div class="flex flex-row gap-x-4">
 		<button

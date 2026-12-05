@@ -1,17 +1,17 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
-	import Figure from '$lib/transformasi/Figure.svelte';
-	import SlideToOverlay from '$lib/transformasi/SlideToOverlay.svelte';
-	import VectorStepper from '$lib/transformasi/VectorStepper.svelte';
-	import VectorArrow from '$lib/transformasi/VectorArrow.svelte';
-	import ColumnVector from '$lib/transformasi/ColumnVector.svelte';
-	import { anchor, translate, type Shape, type Vector } from '$lib/transformasi/geometry';
-	import { toPx, toPxShape, toCartesian, snap, clamp } from '$lib/transformasi/grid';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
-	import { pairs as vqPairs, latihanConfig, correctAnswer } from '$lib/transformasi/vectorQuiz';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
+	import Figure from '#lib/transformasi/Figure.svelte';
+	import SlideToOverlay from '#lib/transformasi/SlideToOverlay.svelte';
+	import VectorStepper from '#lib/transformasi/VectorStepper.svelte';
+	import VectorArrow from '#lib/transformasi/VectorArrow.svelte';
+	import ColumnVector from '#lib/transformasi/ColumnVector.svelte';
+	import { anchor, translate, type Shape, type Vector } from '#lib/transformasi/geometry.ts';
+	import { toPx, toPxShape, toCartesian, snap, clamp } from '#lib/transformasi/grid.ts';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
+	import { pairs as vqPairs, latihanConfig, correctAnswer } from '#lib/transformasi/vectorQuiz.ts';
 
 	// The object, and its image produced purely by the geometry seam. Authoring the
 	// image as translate(objek, …) keeps the picture on screen equal to the function
@@ -234,8 +234,9 @@
 		<div class="flex flex-wrap items-center justify-center gap-8">
 			<VectorStepper value={vektor} onchange={setVektor} />
 			<div class="flex flex-col items-center gap-2">
-				<span class="text-sm font-semibold tracking-wide uppercase ink-muted">Vektor translasi</span
-				>
+				<span class="ink-muted text-sm font-semibold tracking-wide uppercase">
+					Vektor translasi
+				</span>
 				<ColumnVector value={vektor} />
 			</div>
 		</div>
@@ -271,7 +272,7 @@
 					<div class="flex flex-wrap items-center justify-center gap-8">
 						<VectorStepper value={latihan.draft} onchange={(next) => (latihan.draft = next)} />
 						<div class="flex flex-col items-center gap-2">
-							<span class="text-sm font-semibold tracking-wide uppercase ink-muted">
+							<span class="ink-muted text-sm font-semibold tracking-wide uppercase">
 								Jawapan anda
 							</span>
 							<ColumnVector value={latihan.draft} />

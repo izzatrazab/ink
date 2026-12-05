@@ -1,9 +1,9 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import ChoiceLatihan from '$lib/perwakilan-data/ChoiceLatihan.svelte';
-	import { situationQuestions } from '$lib/perwakilan-data/choiceQuiz';
-	import { caesarEncrypt, reverseMessage } from '$lib/perwakilan-data/ciphers';
-	import { railEncrypt } from '$lib/perwakilan-data/transposition';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import ChoiceLatihan from '#lib/perwakilan-data/ChoiceLatihan.svelte';
+	import { situationQuestions } from '#lib/perwakilan-data/choiceQuiz.ts';
+	import { caesarEncrypt, reverseMessage } from '#lib/perwakilan-data/ciphers.ts';
+	import { railEncrypt } from '#lib/perwakilan-data/transposition.ts';
 
 	const methods = [
 		{
@@ -111,21 +111,26 @@
 				<button
 					class="btn btn-sm {second === 'songsang' ? 'btn-primary' : 'btn-outline'}"
 					aria-pressed={second === 'songsang'}
-					onclick={() => (second = 'songsang')}>Songsangkan mesej</button
+					onclick={() => (second = 'songsang')}
 				>
+					Songsangkan mesej
+				</button>
 				<button
 					class="btn btn-sm {second === 'zigzag' ? 'btn-primary' : 'btn-outline'}"
 					aria-pressed={second === 'zigzag'}
-					onclick={() => (second = 'zigzag')}>Zig-zag 3 baris</button
+					onclick={() => (second = 'zigzag')}
 				>
+					Zig-zag 3 baris
+				</button>
 			</div>
 			<div aria-live="polite">
 				<span class="block text-sm font-semibold">Teks sifer anda</span>
-				<output class="bg-base-300 block rounded-xl p-3 font-mono text-lg break-all">{mixed}</output
-				>
+				<output class="bg-base-300 block rounded-xl p-3 font-mono text-lg break-all">
+					{mixed}
+				</output>
 			</div>
 		</div>
-		<p class="leading-relaxed ink-muted">
+		<p class="ink-muted leading-relaxed">
 			Cabaran: terangkan kepada rakan cara menyahsulitnya. Langkah mana yang perlu dibuat dahulu?
 		</p>
 	</section>

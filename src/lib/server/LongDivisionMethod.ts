@@ -1,5 +1,5 @@
-import { generateLongDivision } from '$lib/questions/long-division/longDivision';
-import type { LongDivisionProblem } from '$lib/questions/long-division/longDivide';
+import { generateLongDivision } from '#lib/questions/long-division/longDivision.ts';
+import type { LongDivisionProblem } from '#lib/questions/long-division/longDivide.ts';
 import PDFKit from 'pdfkit';
 import {
 	addHeader,
@@ -8,9 +8,9 @@ import {
 	displayCartoonImage,
 	displayStarImages,
 	drawOrangeBorder
-} from '$lib/utils/draw';
-import { difficultyList } from '$lib/difficulty';
-import fontArial from '$lib/assets/fonts/Arial.ttf';
+} from '#lib/utils/draw.ts';
+import { difficultyList } from '#lib/difficulty.ts';
+import fontArial from '#lib/assets/fonts/Arial.ttf';
 
 import { join } from 'path';
 

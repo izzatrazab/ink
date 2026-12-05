@@ -1,7 +1,7 @@
 // Pure geometry for the Transformasi Isometri lessons — the single source of
 // truth for "where the image goes" (the analog of the old Evaluator, ADR-0002).
 //
-// This module stays free of Svelte, the DOM, SVG, and any `$lib`/server imports
+// This module stays free of Svelte, the DOM, SVG, and any `#lib`/server imports
 // so it remains independently testable (ADR-0008, the geometry seam). The same
 // `translate`/`translationVector` that the slide-to-overlay animates are reused
 // wholesale by Section 11.2, so the visual and the logic cannot drift apart.

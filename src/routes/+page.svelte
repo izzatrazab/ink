@@ -5,8 +5,8 @@
 		chaptersBySubject,
 		subjectNames,
 		type Subject
-	} from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	} from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 
 	// Each subject wears its own design language (docs/design-language).
 	const looks: Record<Subject, { theme: string; tagline: string }> = {

@@ -7,8 +7,8 @@
 		getChapter,
 		miniGameTitle,
 		miniGamesHref
-	} from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	} from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 	import LanguageToggle from './LanguageToggle.svelte';
 
 	// The chrome around one Mini-game: the sibling of <LessonShell> for a page that
@@ -16,7 +16,7 @@
 	// toggle; the title comes from the registry's mini-game entry, and the links
 	// lead back to the mini-games hub and the chapter.
 	interface Props {
-		/** Slug of the chapter that offers the game (see `$lib/chapters`). */
+		/** Slug of the chapter that offers the game (see `#lib/chapters.ts`). */
 		chapter: string;
 		/** The game's slug in that chapter's `miniGames`, e.g. "prime-hunt". */
 		game: string;

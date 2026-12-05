@@ -6,7 +6,7 @@
 // Answers are 'hcf' or 'lcm', committed directly.
 
 import { hcf, lcm } from './numbers';
-import type { LatihanConfig } from '$lib/transformasi/latihan';
+import type { LatihanConfig } from '#lib/transformasi/latihan.ts';
 
 export type Kind = 'hcf' | 'lcm';
 

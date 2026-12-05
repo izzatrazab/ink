@@ -1,7 +1,7 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import ChoiceLatihan from '$lib/perwakilan-data/ChoiceLatihan.svelte';
-	import { serviceQuestions } from '$lib/perwakilan-data/choiceQuiz';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import ChoiceLatihan from '#lib/perwakilan-data/ChoiceLatihan.svelte';
+	import { serviceQuestions } from '#lib/perwakilan-data/choiceQuiz.ts';
 
 	const services = [
 		{

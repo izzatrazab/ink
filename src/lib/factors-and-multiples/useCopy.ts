@@ -2,7 +2,7 @@
 // once and read `c.t`. Kept apart from copy.ts so the copy table (and the pure
 // narration that reads it) stays free of the reader store.
 
-import { chapterCopy } from '$lib/chapterCopy.svelte';
+import { chapterCopy } from '#lib/chapterCopy.svelte.ts';
 import { copy } from './copy';
 
 export const useCopy = () => chapterCopy('factors-and-multiples', copy);

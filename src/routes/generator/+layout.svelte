@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import List from '$lib/components/icons/phosphor/List.svelte';
-	import Navigation from '$lib/components/layouts/Navigation.svelte';
+	import List from '#lib/components/icons/phosphor/List.svelte';
+	import Navigation from '#lib/components/layouts/Navigation.svelte';
 
 	let { children } = $props();
 

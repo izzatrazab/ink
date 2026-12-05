@@ -1,13 +1,13 @@
 <script lang="ts">
-	import SectionCard from '$lib/transformasi/SectionCard.svelte';
+	import SectionCard from '#lib/transformasi/SectionCard.svelte';
 	import {
 		chapterLabel,
 		chapterText,
 		miniGamesHref,
 		sectionHref,
 		type Chapter
-	} from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	} from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 	import LanguageToggle from './LanguageToggle.svelte';
 
 	// The shared chapter landing: eyebrow, title, blurb, and one card per Section.
@@ -64,9 +64,9 @@
 	<!-- Mini-games sit beside the Sections, not among them: no textbook number (ADR-0012). -->
 	{#if chapter.miniGames?.length}
 		<a href={miniGamesHref(chapter)} class="ink-card block space-y-1 p-6">
-			<span class="bg-secondary/10 text-secondary rounded-full px-3 py-0.5 text-sm font-semibold"
-				>{t.play}</span
-			>
+			<span class="bg-secondary/10 text-secondary rounded-full px-3 py-0.5 text-sm font-semibold">
+				{t.play}
+			</span>
 			<span class="font-display block text-xl font-bold">{t.miniGames}</span>
 			<span class="block opacity-70">{t.miniGamesBlurb}</span>
 		</a>

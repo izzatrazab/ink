@@ -2,7 +2,7 @@
 // questions about ideas and situations, so unlike the cipher questions the
 // answer cannot be derived and is authored beside the question (ADR-0013).
 
-import type { LatihanConfig } from '$lib/transformasi/latihan';
+import type { LatihanConfig } from '#lib/transformasi/latihan.ts';
 
 export interface ChoiceQuestion {
 	prompt: string;

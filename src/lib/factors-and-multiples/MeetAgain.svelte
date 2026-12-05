@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount, tick } from 'svelte';
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
 	import { KINDS, MASTERED_ROUNDS, TEMPOS, dark, firstMeeting, meetingBeats } from './meetAgain';
 	import { startMeetAgain } from './meetAgainStore.svelte';
 	import { stageHeight } from './lanes';
@@ -102,15 +102,17 @@
 		<!-- Speed: the student's choice, held while a Round is in play. -->
 		<div class="flex flex-wrap items-center justify-between gap-2">
 			<div class="flex flex-wrap items-center gap-2" role="group" aria-label={t.tempoGroup}>
-				<span class="text-sm font-semibold tracking-wide uppercase ink-muted">{t.tempoGroup}</span>
+				<span class="ink-muted text-sm font-semibold tracking-wide uppercase">{t.tempoGroup}</span>
 				{#each TEMPOS as tempo (tempo)}
 					<button
 						type="button"
 						class="btn btn-sm {game.tempo === tempo ? 'btn-primary' : 'btn-outline'}"
 						aria-pressed={game.tempo === tempo}
 						disabled={game.inPlay}
-						onclick={() => game.setTempo(tempo)}>{t.tempo(tempo)}</button
+						onclick={() => game.setTempo(tempo)}
 					>
+						{t.tempo(tempo)}
+					</button>
 				{/each}
 			</div>
 			<button
@@ -180,7 +182,7 @@
 
 			{#if game.started && !game.timed && !game.result}
 				<!-- Step by step has no clock, so the whole pattern so far can be drawn. -->
-				<FigureCard aspect="200/{h}" class="max-w-md text-secondary!">
+				<FigureCard aspect="200/{h}" class="text-secondary! max-w-md">
 					<Stage viewBox="0 0 200 {h}" class="h-full w-full">
 						<BeatLanes periods={game.round.periods} beat={game.beat} />
 					</Stage>
@@ -188,35 +190,37 @@
 				<p class="ink-muted text-center text-sm">{t.stepLanes}</p>
 			{/if}
 
-			<p class="text-center font-display text-3xl font-bold" aria-live="off">
+			<p class="font-display text-center text-3xl font-bold" aria-live="off">
 				{t.beat(game.beat)}
 			</p>
 
 			<!-- Controls -->
 			<div class="flex flex-wrap items-center justify-center gap-3">
 				{#if !game.started}
-					<button type="button" class="btn btn-primary btn-lg" onclick={() => game.begin()}
-						>{t.start}</button
-					>
+					<button type="button" class="btn btn-primary btn-lg" onclick={() => game.begin()}>
+						{t.start}
+					</button>
 				{:else if !game.result}
 					<button
 						type="button"
 						class="btn btn-secondary btn-lg min-w-48"
 						disabled={game.paused}
-						onclick={() => game.tapTogether()}>{t.together}</button
+						onclick={() => game.tapTogether()}
 					>
+						{t.together}
+					</button>
 					{#if !game.timed}
-						<button type="button" class="btn btn-outline btn-lg" onclick={() => game.step()}
-							>{t.nextBeat}</button
-						>
+						<button type="button" class="btn btn-outline btn-lg" onclick={() => game.step()}>
+							{t.nextBeat}
+						</button>
 					{:else if game.paused}
-						<button type="button" class="btn btn-outline" onclick={() => game.resume()}
-							>{t.resume}</button
-						>
+						<button type="button" class="btn btn-outline" onclick={() => game.resume()}>
+							{t.resume}
+						</button>
 					{:else}
-						<button type="button" class="btn btn-ghost btn-sm" onclick={() => game.pause()}
-							>{t.pause}</button
-						>
+						<button type="button" class="btn btn-ghost btn-sm" onclick={() => game.pause()}>
+							{t.pause}
+						</button>
 					{/if}
 				{/if}
 			</div>
@@ -249,9 +253,9 @@
 							{t.headline(game.result.stars)}
 						</p>
 						<p class="text-primary text-2xl" role="img" aria-label={t.stars(game.result.stars)}>
-							{'★'.repeat(game.result.stars)}<span class="opacity-30"
-								>{'★'.repeat(3 - game.result.stars)}</span
-							>
+							{'★'.repeat(game.result.stars)}<span class="opacity-30">
+								{'★'.repeat(3 - game.result.stars)}
+							</span>
 						</p>
 						<p class="mt-2"><Rich text={t.meetNote(meets, firstMeeting(game.round.periods))} /></p>
 						{#if game.streak > 1}
@@ -263,7 +267,7 @@
 					</div>
 
 					<!-- The same lights as lanes: each dot a beat it is lit, all landing on the LCM. -->
-					<FigureCard aspect="200/{h}" class="max-w-md text-secondary!">
+					<FigureCard aspect="200/{h}" class="text-secondary! max-w-md">
 						<Stage viewBox="0 0 200 {h}" class="h-full w-full">
 							<MultipleLanes
 								n={firstMeeting(game.round.periods)}
@@ -288,13 +292,13 @@
 					{/if}
 
 					<div class="flex flex-wrap items-center justify-center gap-3">
-						<button type="button" class="btn btn-primary" onclick={() => game.next()}
-							>{t.next}</button
-						>
+						<button type="button" class="btn btn-primary" onclick={() => game.next()}>
+							{t.next}
+						</button>
 						{#if game.result.stars < 3}
-							<button type="button" class="btn btn-outline" onclick={() => game.retry()}
-								>{c.again}</button
-							>
+							<button type="button" class="btn btn-outline" onclick={() => game.retry()}>
+								{c.again}
+							</button>
 						{/if}
 					</div>
 					<ShareResult

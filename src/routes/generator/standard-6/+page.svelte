@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import DrillForm from '$lib/components/forms/DrillForm.svelte';
+	import DrillForm from '#lib/components/forms/DrillForm.svelte';
 
 	const formActions = [
 		{ title: 'Penambahan', type: 'addition' },

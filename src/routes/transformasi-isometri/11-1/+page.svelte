@@ -1,13 +1,13 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
-	import Figure from '$lib/transformasi/Figure.svelte';
-	import SlideToOverlay from '$lib/transformasi/SlideToOverlay.svelte';
-	import { translate, type Shape, type Vector } from '$lib/transformasi/geometry';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
-	import { pairs, latihanConfig } from '$lib/transformasi/classifier';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
+	import Figure from '#lib/transformasi/Figure.svelte';
+	import SlideToOverlay from '#lib/transformasi/SlideToOverlay.svelte';
+	import { translate, type Shape, type Vector } from '#lib/transformasi/geometry.ts';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
+	import { pairs, latihanConfig } from '#lib/transformasi/classifier.ts';
 
 	// The object, and its image produced purely by the geometry seam. Authoring the
 	// image as translate(objek, …) — rather than a second hand-placed shape — means

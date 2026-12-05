@@ -1,5 +1,5 @@
 <script lang="ts">
-	import DrillForm from '$lib/components/forms/DrillForm.svelte';
+	import DrillForm from '#lib/components/forms/DrillForm.svelte';
 	import { resolve } from '$app/paths';
 
 	const formActions = [
@@ -39,7 +39,7 @@
 					{i + 1})
 				</div>
 				<div class="list-col-grow">
-					<div class="flex flex-col gap-y-2 sm:flex-row justify-between">
+					<div class="flex flex-col justify-between gap-y-2 sm:flex-row">
 						<hgroup>
 							<h2 class="text-2xl">{title}</h2>
 						</hgroup>

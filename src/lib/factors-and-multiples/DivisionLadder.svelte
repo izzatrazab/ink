@@ -8,7 +8,7 @@
 	import { startPicker } from './picker.svelte';
 	import { startLadder } from './ladderSession.svelte';
 	import { narrate, type LadderMode } from './ladder';
-	import { motionDuration } from '$lib/motion';
+	import { motionDuration } from '#lib/motion.ts';
 
 	// The interactive "method of repeated division". The student builds the ladder
 	// one rung at a time by choosing a divisor; every choice is checked by the rules
@@ -72,7 +72,7 @@
 		<LadderRows {rows} {divisors} {done} label={t.aria(label(start))} />
 
 		<div class="space-y-2 text-center">
-			<p class="text-sm font-semibold tracking-wide uppercase ink-muted">
+			<p class="ink-muted text-sm font-semibold tracking-wide uppercase">
 				{done ? t.finished : t.divideBy}
 			</p>
 			<div class="flex flex-wrap justify-center gap-2">
@@ -85,8 +85,10 @@
 								: 'btn-outline'}"
 						class:shake={refused === d}
 						disabled={done}
-						onclick={() => choose(d)}>{d}</button
+						onclick={() => choose(d)}
 					>
+						{d}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -114,18 +116,22 @@
 		{/if}
 
 		<div class="flex flex-wrap justify-center gap-2">
-			<button class="btn btn-sm btn-outline" disabled={done || ladder.watching} onclick={toggleHint}
-				>{hinting ? t.hideHint : t.hint}</button
+			<button
+				class="btn btn-sm btn-outline"
+				disabled={done || ladder.watching}
+				onclick={toggleHint}
 			>
-			<button class="btn btn-sm btn-outline" disabled={ladder.watching} onclick={watch}
-				>{t.watch}</button
-			>
-			<button class="btn btn-sm btn-ghost" disabled={divisors.length === 0} onclick={undo}
-				>{t.undo}</button
-			>
-			<button class="btn btn-sm btn-ghost" disabled={divisors.length === 0} onclick={reset}
-				>{t.reset}</button
-			>
+				{hinting ? t.hideHint : t.hint}
+			</button>
+			<button class="btn btn-sm btn-outline" disabled={ladder.watching} onclick={watch}>
+				{t.watch}
+			</button>
+			<button class="btn btn-sm btn-ghost" disabled={divisors.length === 0} onclick={undo}>
+				{t.undo}
+			</button>
+			<button class="btn btn-sm btn-ghost" disabled={divisors.length === 0} onclick={reset}>
+				{t.reset}
+			</button>
 		</div>
 	{/if}
 </div>

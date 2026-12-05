@@ -6,7 +6,7 @@
 // agrees with it. Answers are committed directly (yes/no), so there is no draft.
 
 import { isFactor } from './numbers';
-import type { LatihanConfig } from '$lib/transformasi/latihan';
+import type { LatihanConfig } from '#lib/transformasi/latihan.ts';
 
 /** One authored exercise: is `size` a factor of `total`? */
 export interface FactorQuizPair {

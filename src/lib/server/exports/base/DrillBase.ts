@@ -4,15 +4,15 @@ import {
 	drawAnimalImage,
 	drawColumnForm,
 	drawOrangeBorder
-} from '$lib/utils/draw';
+} from '#lib/utils/draw.ts';
 import PDFDocument from 'pdfkit';
-import imgStar8 from '$lib/assets/stars/star-8.png';
-import imgStar9 from '$lib/assets/stars/star-9.png';
-import imgStar10 from '$lib/assets/stars/star-10.png';
-import fontDynaPuffVariable from '$lib/assets/fonts/DynaPuff-VariableFont.ttf';
-import fontArial from '$lib/assets/fonts/Arial.ttf';
-import type { Question } from '$lib/questions/evaluate';
-import { pdfResponse } from '$lib/utils/pdfResponse';
+import imgStar8 from '#lib/assets/stars/star-8.png';
+import imgStar9 from '#lib/assets/stars/star-9.png';
+import imgStar10 from '#lib/assets/stars/star-10.png';
+import fontDynaPuffVariable from '#lib/assets/fonts/DynaPuff-VariableFont.ttf';
+import fontArial from '#lib/assets/fonts/Arial.ttf';
+import type { Question } from '#lib/questions/evaluate.ts';
+import { pdfResponse } from '#lib/utils/pdfResponse.ts';
 import { join } from 'path';
 
 export class DrillBase extends PDFDocument {

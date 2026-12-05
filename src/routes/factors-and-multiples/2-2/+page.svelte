@@ -1,20 +1,20 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import DivisionLadder from '$lib/factors-and-multiples/DivisionLadder.svelte';
-	import CommonMultiples from '$lib/factors-and-multiples/CommonMultiples.svelte';
-	import LanesExplorer from '$lib/factors-and-multiples/LanesExplorer.svelte';
-	import MultipleLanes from '$lib/factors-and-multiples/MultipleLanes.svelte';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import DivisionLadder from '#lib/factors-and-multiples/DivisionLadder.svelte';
+	import CommonMultiples from '#lib/factors-and-multiples/CommonMultiples.svelte';
+	import LanesExplorer from '#lib/factors-and-multiples/LanesExplorer.svelte';
+	import MultipleLanes from '#lib/factors-and-multiples/MultipleLanes.svelte';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
 	import {
 		pairs,
 		latihanConfig,
 		correctAnswer,
 		firstMiss
-	} from '$lib/factors-and-multiples/commonMultipleQuiz';
-	import Rich from '$lib/factors-and-multiples/Rich.svelte';
-	import GameLinks from '$lib/factors-and-multiples/GameLinks.svelte';
-	import { useCopy } from '$lib/factors-and-multiples/useCopy';
+	} from '#lib/factors-and-multiples/commonMultipleQuiz.ts';
+	import Rich from '#lib/factors-and-multiples/Rich.svelte';
+	import GameLinks from '#lib/factors-and-multiples/GameLinks.svelte';
+	import { useCopy } from '#lib/factors-and-multiples/useCopy.ts';
 
 	const copy = useCopy();
 	const t = $derived(copy.t);

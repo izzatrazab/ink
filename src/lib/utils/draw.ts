@@ -1,8 +1,8 @@
-import fontChilankaRegular from '$lib/assets/fonts/Chilanka-Regular.ttf';
-import fontDynaPuffVariable from '$lib/assets/fonts/DynaPuff-VariableFont.ttf';
-import imgStar8 from '$lib/assets/stars/star-8.png';
-import imgStar9 from '$lib/assets/stars/star-9.png';
-import imgStar10 from '$lib/assets/stars/star-10.png';
+import fontChilankaRegular from '#lib/assets/fonts/Chilanka-Regular.ttf';
+import fontDynaPuffVariable from '#lib/assets/fonts/DynaPuff-VariableFont.ttf';
+import imgStar8 from '#lib/assets/stars/star-8.png';
+import imgStar9 from '#lib/assets/stars/star-9.png';
+import imgStar10 from '#lib/assets/stars/star-10.png';
 
 import { join } from 'path';
 

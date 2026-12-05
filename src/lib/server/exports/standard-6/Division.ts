@@ -1,5 +1,5 @@
 import { DrillBase } from '../base/DrillBase';
-import { generateDivision } from '$lib/questions/standard-6/division';
+import { generateDivision } from '#lib/questions/standard-6/division.ts';
 export default class Division extends DrillBase {
 	constructor(num_page: number) {
 		const eng_title = 'Standard 6 - Division';

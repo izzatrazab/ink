@@ -1,5 +1,5 @@
 import { DrillBase } from '../base/DrillBase';
-import { generateAddition } from '$lib/questions/standard-one/addition';
+import { generateAddition } from '#lib/questions/standard-one/addition.ts';
 export default class Addition extends DrillBase {
 	constructor(num_page: number) {
 		const eng_title = 'Standard 1 - Addition';

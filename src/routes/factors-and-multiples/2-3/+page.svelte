@@ -1,18 +1,18 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import FactorPairs from '$lib/factors-and-multiples/FactorPairs.svelte';
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
-	import MultipleLanes from '$lib/factors-and-multiples/MultipleLanes.svelte';
-	import LanesExplorer from '$lib/factors-and-multiples/LanesExplorer.svelte';
-	import CompareLadders from '$lib/factors-and-multiples/CompareLadders.svelte';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
-	import { pairs, latihanConfig, result } from '$lib/factors-and-multiples/hcfLcmQuiz';
-	import Rich from '$lib/factors-and-multiples/Rich.svelte';
-	import GameLinks from '$lib/factors-and-multiples/GameLinks.svelte';
-	import { useCopy } from '$lib/factors-and-multiples/useCopy';
-	import { stageHeight } from '$lib/factors-and-multiples/lanes';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import FactorPairs from '#lib/factors-and-multiples/FactorPairs.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
+	import MultipleLanes from '#lib/factors-and-multiples/MultipleLanes.svelte';
+	import LanesExplorer from '#lib/factors-and-multiples/LanesExplorer.svelte';
+	import CompareLadders from '#lib/factors-and-multiples/CompareLadders.svelte';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
+	import { pairs, latihanConfig, result } from '#lib/factors-and-multiples/hcfLcmQuiz.ts';
+	import Rich from '#lib/factors-and-multiples/Rich.svelte';
+	import GameLinks from '#lib/factors-and-multiples/GameLinks.svelte';
+	import { useCopy } from '#lib/factors-and-multiples/useCopy.ts';
+	import { stageHeight } from '#lib/factors-and-multiples/lanes.ts';
 
 	const copy = useCopy();
 	const t = $derived(copy.t);
@@ -128,7 +128,7 @@
 						<FactorPairs of={latihan.pair.numbers} {playing} />
 					{:else}
 						{@const h = stageHeight(latihan.pair.numbers.length)}
-						<FigureCard aspect="200/{h}" class="max-w-md text-secondary!">
+						<FigureCard aspect="200/{h}" class="text-secondary! max-w-md">
 							<Stage viewBox="0 0 200 {h}" class="h-full w-full">
 								<MultipleLanes n={answer} of={latihan.pair.numbers} {playing} />
 							</Stage>
@@ -141,14 +141,16 @@
 				<p class="text-center leading-relaxed">{t.s23.quiz.problems[latihan.pair.key]}</p>
 				<p class="text-center font-semibold">{t.s23.quiz.question}</p>
 				<div class="flex flex-wrap justify-center gap-3">
-					<button class="btn btn-primary" disabled={answered} onclick={() => latihan.submit('hcf')}
-						>{t.ladder.hcf}</button
-					>
+					<button class="btn btn-primary" disabled={answered} onclick={() => latihan.submit('hcf')}>
+						{t.ladder.hcf}
+					</button>
 					<button
 						class="btn btn-secondary"
 						disabled={answered}
-						onclick={() => latihan.submit('lcm')}>{t.ladder.lcm}</button
+						onclick={() => latihan.submit('lcm')}
 					>
+						{t.ladder.lcm}
+					</button>
 				</div>
 			{/snippet}
 
@@ -159,7 +161,7 @@
 
 		{#if latihan.answered}
 			{#key latihan.index}
-				<p class="text-center ink-muted">{t.s23.quiz.tryLadder}</p>
+				<p class="ink-muted text-center">{t.s23.quiz.tryLadder}</p>
 				<CompareLadders presets={[latihan.pair.numbers]} />
 			{/key}
 		{/if}

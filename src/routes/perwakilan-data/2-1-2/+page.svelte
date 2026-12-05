@@ -1,8 +1,8 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import ChoiceLatihan from '$lib/perwakilan-data/ChoiceLatihan.svelte';
-	import { processQuestions } from '$lib/perwakilan-data/choiceQuiz';
-	import { caesarDecrypt, caesarEncrypt } from '$lib/perwakilan-data/ciphers';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import ChoiceLatihan from '#lib/perwakilan-data/ChoiceLatihan.svelte';
+	import { processQuestions } from '#lib/perwakilan-data/choiceQuiz.ts';
+	import { caesarDecrypt, caesarEncrypt } from '#lib/perwakilan-data/ciphers.ts';
 
 	let message = $state('SELAMAT DATANG');
 	let senderKey = $state(3);
@@ -69,9 +69,9 @@
 					/>
 				</label>
 				<div aria-live="polite" class="space-y-2">
-					<output class="bg-base-300 block rounded-xl p-3 font-mono text-lg break-all"
-						>{received}</output
-					>
+					<output class="bg-base-300 block rounded-xl p-3 font-mono text-lg break-all">
+						{received}
+					</output>
 					<p class="text-sm font-semibold">
 						{receiverKey === senderKey
 							? '✓ Kunci sepadan: mesej asal diperoleh.'

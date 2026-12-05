@@ -1,5 +1,5 @@
 import { DrillBase } from '../base/DrillBase';
-import { generateMultiplication } from '$lib/questions/standard-6/multiplication';
+import { generateMultiplication } from '#lib/questions/standard-6/multiplication.ts';
 export default class Multiplication extends DrillBase {
 	constructor(num_page: number) {
 		const eng_title = 'Standard 6 - Multiplication';

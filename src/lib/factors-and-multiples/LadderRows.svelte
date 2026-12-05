@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import { motionDuration } from '$lib/motion';
+	import { motionDuration } from '#lib/motion.ts';
 	import { useCopy } from './useCopy';
 
 	// The rows of a Division ladder as the textbook draws it: each divisor on the

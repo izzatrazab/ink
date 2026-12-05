@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { languagesOf, type Chapter, type Language } from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	import { languagesOf, type Chapter, type Language } from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 
 	// A BM / EN switch for chapters that are available in both. Renders nothing for
 	// a single-language chapter. The choice is the reader's, saved for every page.
@@ -22,8 +22,10 @@
 				aria-pressed={lang === current}
 				aria-label={names[lang].label}
 				{lang}
-				onclick={() => reader.set(lang)}>{names[lang].short}</button
+				onclick={() => reader.set(lang)}
 			>
+				{names[lang].short}
+			</button>
 		{/each}
 	</div>
 {/if}

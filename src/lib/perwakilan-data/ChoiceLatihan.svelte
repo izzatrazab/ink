@@ -1,6 +1,6 @@
 <script lang="ts">
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
 	import { choiceConfig, type ChoiceQuestion } from './choiceQuiz';
 	import { wording } from './wording';
 
@@ -22,8 +22,10 @@
 					class="btn {latihan.committed === option ? 'btn-primary' : 'btn-outline'}"
 					aria-pressed={latihan.committed === option}
 					disabled={answered && latihan.committed !== option}
-					onclick={() => latihan.submit(option)}>{option}</button
+					onclick={() => latihan.submit(option)}
 				>
+					{option}
+				</button>
 			{/each}
 		</div>
 	{/snippet}

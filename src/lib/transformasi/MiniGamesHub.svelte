@@ -5,8 +5,8 @@
 		chapterText,
 		miniGameHref,
 		type Chapter
-	} from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	} from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 	import LanguageToggle from './LanguageToggle.svelte';
 
 	// The Mini-games hub: the unnumbered page listing a chapter's Mini-games, one
@@ -56,8 +56,9 @@
 				<a href={miniGameHref(chapter, game)} class="ink-card block space-y-1 p-6">
 					<span
 						class="bg-secondary/10 text-secondary rounded-full px-3 py-0.5 text-sm font-semibold"
-						>{t.play}</span
 					>
+						{t.play}
+					</span>
 					<span class="font-display block text-xl font-bold">{game.title}</span>
 					<span class="block opacity-70">{game.description}</span>
 					{#if progress[game.slug]}

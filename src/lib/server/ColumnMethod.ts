@@ -1,6 +1,6 @@
-import { difficultyList } from '$lib/difficulty';
-import { generateColumnMethod } from '$lib/questions/column-method/columnMethod';
-import type { Question } from '$lib/questions/evaluate';
+import { difficultyList } from '#lib/difficulty.ts';
+import { generateColumnMethod } from '#lib/questions/column-method/columnMethod.ts';
+import type { Question } from '#lib/questions/evaluate.ts';
 import {
 	addHeader,
 	addInstruction,
@@ -9,8 +9,8 @@ import {
 	displayStarImages,
 	drawColumnForm,
 	drawOrangeBorder
-} from '$lib/utils/draw';
-import fontArial from '$lib/assets/fonts/Arial.ttf';
+} from '#lib/utils/draw.ts';
+import fontArial from '#lib/assets/fonts/Arial.ttf';
 
 import PDFDocument from 'pdfkit';
 

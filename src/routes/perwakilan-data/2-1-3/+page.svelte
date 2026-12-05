@@ -1,21 +1,21 @@
 <script lang="ts">
-	import LessonShell from '$lib/transformasi/LessonShell.svelte';
-	import LatihanShell from '$lib/transformasi/LatihanShell.svelte';
-	import AlphabetMap from '$lib/perwakilan-data/AlphabetMap.svelte';
-	import ColumnarExplorer from '$lib/perwakilan-data/ColumnarExplorer.svelte';
-	import PigpenExplorer from '$lib/perwakilan-data/PigpenExplorer.svelte';
-	import PigpenText from '$lib/perwakilan-data/PigpenText.svelte';
-	import RailFenceExplorer from '$lib/perwakilan-data/RailFenceExplorer.svelte';
+	import LessonShell from '#lib/transformasi/LessonShell.svelte';
+	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
+	import AlphabetMap from '#lib/perwakilan-data/AlphabetMap.svelte';
+	import ColumnarExplorer from '#lib/perwakilan-data/ColumnarExplorer.svelte';
+	import PigpenExplorer from '#lib/perwakilan-data/PigpenExplorer.svelte';
+	import PigpenText from '#lib/perwakilan-data/PigpenText.svelte';
+	import RailFenceExplorer from '#lib/perwakilan-data/RailFenceExplorer.svelte';
 	import {
 		atbash,
 		caesarDecrypt,
 		caesarEncrypt,
 		reverseKinds,
 		type ReverseKind
-	} from '$lib/perwakilan-data/ciphers';
-	import { correctAnswer, latihanConfig, questions } from '$lib/perwakilan-data/cipherQuiz';
-	import { startLatihan } from '$lib/transformasi/latihan.svelte';
-	import { wording } from '$lib/perwakilan-data/wording';
+	} from '#lib/perwakilan-data/ciphers.ts';
+	import { correctAnswer, latihanConfig, questions } from '#lib/perwakilan-data/cipherQuiz.ts';
+	import { startLatihan } from '#lib/transformasi/latihan.svelte.ts';
+	import { wording } from '#lib/perwakilan-data/wording.ts';
 
 	// The chapter is Malay only for now; an English version would move this wording
 	// into a copy table read through `chapterCopy`.
@@ -68,21 +68,23 @@
 					<button
 						class="btn btn-sm {kind === k ? 'btn-primary' : 'btn-outline'}"
 						aria-pressed={kind === k}
-						onclick={() => (kind = k)}>{kindNames[k]}</button
+						onclick={() => (kind = k)}
 					>
+						{kindNames[k]}
+					</button>
 				{/each}
 			</div>
 			<div aria-live="polite">
 				<span class="block text-sm font-semibold">Teks sifer</span>
-				<output class="bg-base-300 block min-h-12 rounded-xl p-3 font-mono text-lg break-words"
-					>{reverseKinds[kind](reverseText)}</output
-				>
+				<output class="bg-base-300 block min-h-12 rounded-xl p-3 font-mono text-lg break-words">
+					{reverseKinds[kind](reverseText)}
+				</output>
 			</div>
 			{#if kind === 'abjad'}
 				<AlphabetMap encrypt={atbash} label="Abjad biasa dan abjad songsang" />
 			{/if}
 		</div>
-		<p class="leading-relaxed ink-muted">
+		<p class="ink-muted leading-relaxed">
 			Untuk menyahsulit, songsangkan sekali lagi: cara yang sama mengembalikan teks biasa.
 		</p>
 	</section>
@@ -105,19 +107,23 @@
 				encrypt={(text) => caesarEncrypt(text, key)}
 				label="Abjad teks biasa dan abjad teks sifer"
 			/>
-			<p class="text-center text-sm ink-muted">Atas: teks biasa. Bawah: teks sifer.</p>
+			<p class="ink-muted text-center text-sm">Atas: teks biasa. Bawah: teks sifer.</p>
 
 			<div class="flex flex-wrap gap-2" role="group" aria-label="Proses">
 				<button
 					class="btn btn-sm {decrypting ? 'btn-outline' : 'btn-primary'}"
 					aria-pressed={!decrypting}
-					onclick={() => (decrypting = false)}>Penyulitan</button
+					onclick={() => (decrypting = false)}
 				>
+					Penyulitan
+				</button>
 				<button
 					class="btn btn-sm {decrypting ? 'btn-primary' : 'btn-outline'}"
 					aria-pressed={decrypting}
-					onclick={() => (decrypting = true)}>Nyahsulit</button
+					onclick={() => (decrypting = true)}
 				>
+					Nyahsulit
+				</button>
 			</div>
 			<label class="block space-y-1">
 				<span class="block text-sm font-semibold">{decrypting ? 'Teks sifer' : 'Teks biasa'}</span>
@@ -125,12 +131,12 @@
 			</label>
 			<div aria-live="polite">
 				<span class="block text-sm font-semibold">{decrypting ? 'Teks biasa' : 'Teks sifer'}</span>
-				<output class="bg-base-300 block min-h-12 rounded-xl p-3 font-mono text-lg break-words"
-					>{caesarOutput}</output
-				>
+				<output class="bg-base-300 block min-h-12 rounded-xl p-3 font-mono text-lg break-words">
+					{caesarOutput}
+				</output>
 			</div>
 		</div>
-		<p class="leading-relaxed ink-muted">
+		<p class="ink-muted leading-relaxed">
 			Perhatian: sesetengah soalan (termasuk dalam buku teks) menganjak ke arah bertentangan, iaitu
 			A menjadi F apabila K = 5. Semak jadual abjad yang diberikan dalam soalan.
 		</p>
@@ -155,7 +161,7 @@
 			A–Z, kemudian lajur dibaca dari atas ke bawah mengikut nombor itu.
 		</p>
 		<ColumnarExplorer />
-		<p class="leading-relaxed ink-muted">
+		<p class="ink-muted leading-relaxed">
 			Untuk menyahsulit: bahagi bilangan abjad dengan panjang kunci untuk mendapat bilangan baris,
 			isi lajur 1, 2, 3, … secara menegak, kemudian baca secara mendatar.
 		</p>
@@ -168,7 +174,7 @@
 			ialah bilangan baris. Ruang kosong diabaikan, dan teks sifer dibaca baris demi baris.
 		</p>
 		<RailFenceExplorer />
-		<p class="leading-relaxed ink-muted">
+		<p class="ink-muted leading-relaxed">
 			Untuk menyahsulit: tandakan corak zig-zag dahulu, isi tanda baris demi baris dengan teks
 			sifer, kemudian baca mengikut zig-zag.
 		</p>

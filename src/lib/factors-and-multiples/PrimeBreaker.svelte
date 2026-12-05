@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { motionDuration } from '$lib/motion';
+	import { motionDuration } from '#lib/motion.ts';
 	import {
 		DIVISORS,
 		KINDS,
@@ -145,9 +145,9 @@
 			<p class="text-center text-lg font-semibold">
 				<Rich text={t.task(game.kind, game.startRow.join(', '))} />
 				{#if game.combo >= 2 && !game.result}
-					<span class="badge badge-secondary ml-2" aria-label={c.comboAria(game.combo)}
-						>{c.combo(game.combo)}</span
-					>
+					<span class="badge badge-secondary ml-2" aria-label={c.comboAria(game.combo)}>
+						{c.combo(game.combo)}
+					</span>
 				{/if}
 			</p>
 			{#if (game.retrying || game.own) && !game.result}
@@ -155,7 +155,7 @@
 			{/if}
 
 			<div class="space-y-2 text-center">
-				<p class="text-sm font-semibold tracking-wide uppercase ink-muted">
+				<p class="ink-muted text-sm font-semibold tracking-wide uppercase">
 					{done ? lt.finished : t.primesGroup}
 				</p>
 				<div class="flex flex-wrap justify-center gap-2" role="group" aria-label={t.primesGroup}>
@@ -167,8 +167,10 @@
 								: 'btn-outline'}"
 							class:shake={refusal?.d === d}
 							disabled={done}
-							onclick={() => game.tap(d)}>{d}</button
+							onclick={() => game.tap(d)}
 						>
+							{d}
+						</button>
 					{/each}
 				</div>
 			</div>
@@ -213,9 +215,9 @@
 							{t.headline(game.result.stars)}
 						</p>
 						<p class="text-primary text-2xl" role="img" aria-label={t.stars(game.result.stars)}>
-							{'★'.repeat(game.result.stars)}<span class="opacity-30"
-								>{'★'.repeat(3 - game.result.stars)}</span
-							>
+							{'★'.repeat(game.result.stars)}<span class="opacity-30">
+								{'★'.repeat(3 - game.result.stars)}
+							</span>
 						</p>
 						<p class="alert alert-success alert-soft mt-2 justify-center font-mono font-bold">
 							{answer}
@@ -237,13 +239,13 @@
 						{/if}
 					</div>
 					<div class="flex flex-wrap items-center justify-center gap-3">
-						<button type="button" class="btn btn-primary" onclick={() => game.next()}
-							>{t.next}</button
-						>
+						<button type="button" class="btn btn-primary" onclick={() => game.next()}>
+							{t.next}
+						</button>
 						{#if game.result.stars < 3}
-							<button type="button" class="btn btn-outline" onclick={() => game.retry()}
-								>{c.again}</button
-							>
+							<button type="button" class="btn btn-outline" onclick={() => game.retry()}>
+								{c.again}
+							</button>
 						{/if}
 					</div>
 					<ShareResult
@@ -255,9 +257,9 @@
 				</div>
 			{:else}
 				<div class="text-center">
-					<button type="button" class="btn btn-ghost btn-sm" onclick={() => game.skip()}
-						>{t.skip}</button
-					>
+					<button type="button" class="btn btn-ghost btn-sm" onclick={() => game.skip()}>
+						{t.skip}
+					</button>
 				</div>
 			{/if}
 		</div>

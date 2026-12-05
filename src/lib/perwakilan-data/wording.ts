@@ -1,4 +1,4 @@
-import type { LatihanWording } from '$lib/transformasi/latihanWording';
+import type { LatihanWording } from '#lib/transformasi/latihanWording.ts';
 
 /** The Latihan shell's wording for this chapter: "Soalan", not "Pasangan". */
 export const wording: LatihanWording = {

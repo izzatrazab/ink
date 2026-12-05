@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
 	import FactorPairs from './FactorPairs.svelte';
 	import LaneInputs from './LaneInputs.svelte';
 	import MultipleLanes from './MultipleLanes.svelte';
@@ -75,20 +75,24 @@
 
 <div class="space-y-4">
 	<div class="flex flex-wrap items-center justify-center gap-2">
-		<span class="text-sm font-semibold tracking-wide uppercase ink-muted">{t.ladder.number}</span>
+		<span class="ink-muted text-sm font-semibold tracking-wide uppercase">{t.ladder.number}</span>
 		{#each presets as preset, i (i)}
 			<button
 				class="btn btn-sm {i === presetIndex ? 'btn-primary' : 'btn-outline'}"
 				aria-pressed={i === presetIndex}
-				onclick={() => (presetIndex = i)}>{preset.join(', ')}</button
+				onclick={() => (presetIndex = i)}
 			>
+				{preset.join(', ')}
+			</button>
 		{/each}
 		{#if custom}
 			<button
 				class="btn btn-sm {isCustom ? 'btn-primary' : 'btn-outline'}"
 				aria-pressed={isCustom}
-				onclick={() => (presetIndex = presets.length)}>{t.ladder.own}</button
+				onclick={() => (presetIndex = presets.length)}
 			>
+				{t.ladder.own}
+			</button>
 		{/if}
 	</div>
 
@@ -117,7 +121,7 @@
 				{#if show === 'both'}
 					<h3 class="text-secondary text-center font-bold">{t.lanes.lcmTitle}</h3>
 				{/if}
-				<FigureCard aspect="200/{height}" class="max-w-md text-secondary!">
+				<FigureCard aspect="200/{height}" class="text-secondary! max-w-md">
 					<Stage
 						viewBox="0 0 200 {height}"
 						class="h-full w-full"
@@ -153,8 +157,10 @@
 			<button
 				class="btn btn-sm btn-outline"
 				disabled={inputs.length >= MAX_LANES}
-				onclick={() => inputs.push('')}>+ {t.lanes.addLane}</button
+				onclick={() => inputs.push('')}
 			>
+				+ {t.lanes.addLane}
+			</button>
 		</div>
 	{/if}
 

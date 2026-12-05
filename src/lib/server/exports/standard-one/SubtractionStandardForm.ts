@@ -1,5 +1,5 @@
 import { DrillBase } from '../base/DrillBase';
-import { generateSubtractionStandardForm } from '$lib/questions/standard-one/subtractionStandardForm';
+import { generateSubtractionStandardForm } from '#lib/questions/standard-one/subtractionStandardForm.ts';
 export default class SubtractionStandardForm extends DrillBase {
 	constructor(num_page: number) {
 		const eng_title = 'Standard 1 - Subtraction Standard Form';

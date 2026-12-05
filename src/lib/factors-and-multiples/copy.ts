@@ -6,8 +6,8 @@
 // Tingkatan 1: faktor, faktor perdana, faktor sepunya terbesar (FSTB), gandaan,
 // gandaan sepunya, gandaan sepunya terkecil (GSTK).
 
-import type { Language } from '$lib/chapters';
-import type { LatihanWording } from '$lib/transformasi/latihanWording';
+import type { Language } from '#lib/chapters.ts';
+import type { LatihanWording } from '#lib/transformasi/latihanWording.ts';
 import type { Kind, ProblemKey } from './hcfLcmQuiz';
 
 export interface Copy {

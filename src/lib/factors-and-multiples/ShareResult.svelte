@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getChapter, miniGameTitle } from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	import { getChapter, miniGameTitle } from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 	import { shareText } from './shareText';
 	import { useCopy } from './useCopy';
 

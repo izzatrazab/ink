@@ -6,7 +6,7 @@
 // agrees with it. Answers are yes/no, committed directly.
 
 import { isCommonMultiple, isFactor } from './numbers';
-import type { LatihanConfig } from '$lib/transformasi/latihan';
+import type { LatihanConfig } from '#lib/transformasi/latihan.ts';
 
 /** One authored exercise: is `n` a common multiple of every number in `of`? */
 export interface CommonMultipleQuizPair {

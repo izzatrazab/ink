@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import MiniGamesHub from '$lib/transformasi/MiniGamesHub.svelte';
-	import { getChapter } from '$lib/chapters';
-	import { gameProgress } from '$lib/factors-and-multiples/gameProgress';
-	import { useCopy } from '$lib/factors-and-multiples/useCopy';
+	import MiniGamesHub from '#lib/transformasi/MiniGamesHub.svelte';
+	import { getChapter } from '#lib/chapters.ts';
+	import { gameProgress } from '#lib/factors-and-multiples/gameProgress.ts';
+	import { useCopy } from '#lib/factors-and-multiples/useCopy.ts';
 
 	const copy = useCopy();
 

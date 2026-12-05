@@ -1,6 +1,6 @@
 <script lang="ts">
-	import FigureCard from '$lib/transformasi/FigureCard.svelte';
-	import Stage from '$lib/transformasi/Stage.svelte';
+	import FigureCard from '#lib/transformasi/FigureCard.svelte';
+	import Stage from '#lib/transformasi/Stage.svelte';
 	import TileArray from './TileArray.svelte';
 	import { useCopy } from './useCopy';
 	import Rich from './Rich.svelte';
@@ -56,19 +56,23 @@
 			class="btn btn-circle btn-outline size-10! min-h-0"
 			aria-label={t.fewer}
 			disabled={total <= MIN}
-			onclick={() => setTotal(total - 1)}>−</button
+			onclick={() => setTotal(total - 1)}
 		>
+			−
+		</button>
 		<span class="min-w-24 text-center text-lg font-semibold">{t.count(total)}</span>
 		<button
 			class="btn btn-circle btn-outline size-10! min-h-0"
 			aria-label={t.more}
 			disabled={total >= MAX}
-			onclick={() => setTotal(total + 1)}>+</button
+			onclick={() => setTotal(total + 1)}
 		>
+			+
+		</button>
 	</div>
 
 	<div class="space-y-2 text-center">
-		<p class="text-sm font-semibold tracking-wide uppercase ink-muted">{t.inEachRow}</p>
+		<p class="ink-muted text-sm font-semibold tracking-wide uppercase">{t.inEachRow}</p>
 		<div class="flex flex-wrap justify-center gap-2">
 			{#each { length: total }, i (i)}
 				{@const k = i + 1}
@@ -79,8 +83,10 @@
 							? 'btn-soft btn-success'
 							: 'btn-outline'}"
 					aria-pressed={perRow === k}
-					onclick={() => pick(k)}>{k}</button
+					onclick={() => pick(k)}
 				>
+					{k}
+				</button>
 			{/each}
 		</div>
 	</div>
@@ -96,7 +102,7 @@
 	</p>
 
 	<div class="space-y-2 text-center">
-		<p class="text-sm font-semibold tracking-wide uppercase ink-muted">
+		<p class="ink-muted text-sm font-semibold tracking-wide uppercase">
 			{t.found(total, foundPairs.length, pairs.length)}
 		</p>
 		<ul class="mx-auto grid max-w-xs gap-2">

@@ -1,5 +1,5 @@
-import LongDivisionMethod from '$lib/server/LongDivisionMethod';
-import { pdfResponse } from '$lib/utils/pdfResponse';
+import LongDivisionMethod from '#lib/server/LongDivisionMethod.ts';
+import { pdfResponse } from '#lib/utils/pdfResponse.ts';
 
 import type { RequestHandler } from '@sveltejs/kit';
 

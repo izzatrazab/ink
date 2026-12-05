@@ -1,7 +1,7 @@
 // The Latihan for 2.1.3: encrypt or decrypt a short message. The answer is always
 // derived from the question by the cipher rules, never authored.
 
-import type { LatihanConfig } from '$lib/transformasi/latihan';
+import type { LatihanConfig } from '#lib/transformasi/latihan.ts';
 import {
 	caesarDecrypt,
 	caesarEncrypt,

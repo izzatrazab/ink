@@ -1,8 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { chapterHref, chapterLabel, chapterText, getChapter, sectionTitle } from '$lib/chapters';
-	import { reader } from '$lib/language.svelte';
+	import {
+		chapterHref,
+		chapterLabel,
+		chapterText,
+		getChapter,
+		sectionTitle
+	} from '#lib/chapters.ts';
+	import { reader } from '#lib/language.svelte.ts';
 	import LanguageToggle from './LanguageToggle.svelte';
 
 	// The shared chrome around one Section: the page container, the header
@@ -21,7 +27,7 @@
 		number: string;
 		/** <meta name="description"> for the page. */
 		description: string;
-		/** Slug of the chapter this Section belongs to (see `$lib/chapters`). */
+		/** Slug of the chapter this Section belongs to (see `#lib/chapters.ts`). */
 		chapter: string;
 		/** Document <title>; defaults to "<number> <title>". */
 		docTitle?: string;
