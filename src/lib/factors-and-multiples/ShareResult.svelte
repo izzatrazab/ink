@@ -54,7 +54,7 @@
 		{#if status === 'failed'}
 			<p class="ink-muted text-sm">{t.copyFailed}</p>
 			<textarea
-				class="textarea textarea-bordered w-full max-w-sm text-sm"
+				class="textarea w-full max-w-sm text-sm"
 				rows="3"
 				readonly
 				value={text}

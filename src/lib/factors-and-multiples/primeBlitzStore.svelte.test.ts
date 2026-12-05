@@ -145,3 +145,16 @@ describe('startPrimeBlitz', () => {
 		expect(g.over).toBe(true);
 	});
 });
+
+describe('stop', () => {
+	it('ends the clock when passed on its own, as onDestroy calls it', () => {
+		const sounds = spy();
+		const g = make({ sounds });
+		g.begin(20);
+		const { stop } = g;
+		stop();
+		vi.advanceTimersByTime(10_000);
+		expect(g.running).toBe(false);
+		expect(sounds.done).not.toHaveBeenCalled();
+	});
+});

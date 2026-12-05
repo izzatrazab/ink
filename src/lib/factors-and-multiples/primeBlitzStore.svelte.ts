@@ -124,10 +124,11 @@ class PrimeBlitzGame {
 	}
 
 	/** Ends a run early and leaves the Blitz, e.g. when the reader goes back to the calm game. */
-	stop() {
+	// An arrow, so a page can hand it to onDestroy on its own.
+	stop = () => {
 		this.#halt();
 		this.running = false;
-	}
+	};
 
 	toggleMute() {
 		this.muted = !this.muted;

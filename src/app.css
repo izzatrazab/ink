@@ -228,7 +228,8 @@
 
 	/* Form fields need a 3:1 edge (WCAG 1.4.11). */
 	.input,
-	.select {
+	.select,
+	.textarea {
 		height: 2.5rem;
 		width: 20rem;
 		max-width: 100%;
@@ -237,6 +238,10 @@
 		border-radius: var(--radius-field);
 		background-color: var(--color-base-100);
 		font-size: 0.875rem;
+	}
+	.textarea {
+		height: auto;
+		padding-block: 0.5rem;
 	}
 	.select {
 		padding-inline-end: 2rem;
