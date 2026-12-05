@@ -31,6 +31,10 @@
 		<p class="leading-relaxed">
 			Cuba di bawah (menggunakan Caesar Cipher). Apa yang berlaku jika kunci penerima salah?
 		</p>
+		<p class="ink-muted leading-relaxed">
+			Mengikut buku teks (Rajah 2.7), susunan abjad dianjakkan ke kanan, jadi dengan kunci 3, huruf
+			D menjadi A. Penerangan lanjut ada di 2.1.3.
+		</p>
 
 		<ol class="space-y-3">
 			<li class="ink-card space-y-3 p-6">
