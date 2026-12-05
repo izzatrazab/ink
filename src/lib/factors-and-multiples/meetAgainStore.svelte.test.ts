@@ -222,21 +222,6 @@ describe('startMeetAgain', () => {
 		again.start();
 		expect(again.muted).toBe(true);
 	});
-
-	it('carries on when storage is blocked', () => {
-		const storage: MeetAgainStorage = {
-			read: () => {
-				throw new Error('blocked');
-			},
-			write: () => {
-				throw new Error('blocked');
-			}
-		};
-		const g = make({ storage });
-		g.start();
-		expect(() => playPerfect(g)).not.toThrow();
-		expect(g.result?.stars).toBe(3);
-	});
 });
 
 describe('replay', () => {

@@ -1,10 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import {
-	MUTED_KEY,
-	PROGRESS_KEY,
-	startPrimeHunt,
-	type PrimeHuntStorage
-} from './primeHuntStore.svelte';
+import { PROGRESS_KEY, startPrimeHunt, type PrimeHuntStorage } from './primeHuntStore.svelte';
 import { KNOWN_STREAK, tierPrimes } from './primeHunt';
 import { isPrime } from './numbers';
 import type { Sounds } from './sound';
@@ -231,27 +226,6 @@ describe('sound', () => {
 		g.tap(p);
 		g.tap(p);
 		expect(sounds.success).toHaveBeenCalledTimes(1);
-	});
-
-	it('is silent while muted, and the choice is remembered', () => {
-		const { box, storage } = memory();
-		const sounds = spy();
-		const g = make({ sounds, storage });
-		g.start();
-		expect(g.muted).toBe(false);
-		g.toggleMute();
-		expect(g.muted).toBe(true);
-		g.tap(primesOn(g)[0]);
-		g.tap(wrongOn(g)[0]);
-		expect(sounds.success).not.toHaveBeenCalled();
-		expect(sounds.wrong).not.toHaveBeenCalled();
-		expect(box.get(MUTED_KEY)).toBe('1');
-
-		const again = make({ storage });
-		again.start();
-		expect(again.muted).toBe(true);
-		again.toggleMute();
-		expect(box.get(MUTED_KEY)).toBe('0');
 	});
 });
 

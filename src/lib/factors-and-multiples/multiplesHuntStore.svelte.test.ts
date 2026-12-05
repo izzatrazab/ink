@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
-	MUTED_KEY,
 	PROGRESS_KEY,
 	startMultiplesHunt,
 	type MultiplesHuntStorage
@@ -112,35 +111,6 @@ describe('startMultiplesHunt', () => {
 		expect(sounds.wrong).toHaveBeenCalledTimes(1);
 		expect(sounds.success).toHaveBeenCalledWith(0);
 		expect(sounds.done).toHaveBeenCalledTimes(1);
-	});
-
-	it('stays quiet when muted, and remembers the setting', () => {
-		const sounds = spy();
-		const { box, storage } = memory();
-		const g = make({ sounds, storage });
-		g.start();
-		g.toggleMute();
-		findAll(g);
-		expect(sounds.success).not.toHaveBeenCalled();
-		expect(box.get(MUTED_KEY)).toBe('1');
-		const again = make({ storage });
-		again.start();
-		expect(again.muted).toBe(true);
-	});
-
-	it('carries on when storage is blocked', () => {
-		const storage: MultiplesHuntStorage = {
-			read: () => {
-				throw new Error('blocked');
-			},
-			write: () => {
-				throw new Error('blocked');
-			}
-		};
-		const g = make({ storage });
-		g.start();
-		expect(() => findAll(g)).not.toThrow();
-		expect(g.result?.stars).toBe(3);
 	});
 });
 

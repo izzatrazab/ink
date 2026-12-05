@@ -12,3 +12,7 @@ Factors and Multiples gains replayable games (the first is Prime Hunt, for memor
 - Player progress (which primes are known) lives in the reader's browser only; no accounts or backend.
 
 **Alternatives rejected:** a numbered Section 2.4 (breaks the 1:1 mirror); extra Beats inside existing Sections (games are replayable on their own, not part of one lesson's reading order).
+
+## Amendment
+
+The **Mini-game session** that Prime Hunt, Prime Breaker, Multiples Hunt and Meet Again share (dealing, Replay, finishing, streak, unlocks, sound and saving) is one module, `gameSession.svelte.ts`, which each game's rune adapter extends. It, not each adapter, now reads and writes the session's progress and settings; storage keys and saved data are unchanged. Each game still has its own rules module, adapter and component.
