@@ -2,13 +2,14 @@
 	import LessonShell from '#lib/transformasi/LessonShell.svelte';
 	import LatihanShell from '#lib/transformasi/LatihanShell.svelte';
 	import AlphabetMap from '#lib/perwakilan-data/AlphabetMap.svelte';
+	import CaesarChallenge from '#lib/perwakilan-data/CaesarChallenge.svelte';
+	import CaesarDisk from '#lib/perwakilan-data/CaesarDisk.svelte';
 	import ColumnarExplorer from '#lib/perwakilan-data/ColumnarExplorer.svelte';
 	import PigpenExplorer from '#lib/perwakilan-data/PigpenExplorer.svelte';
 	import PigpenText from '#lib/perwakilan-data/PigpenText.svelte';
 	import RailFenceExplorer from '#lib/perwakilan-data/RailFenceExplorer.svelte';
 	import {
 		atbash,
-		caesarDecrypt,
 		caesarEncrypt,
 		reverseKinds,
 		type ReverseKind
@@ -36,8 +37,6 @@
 
 	let caesarText = $state('JUMPA DI KANTIN');
 	let key = $state(5);
-	let decrypting = $state(false);
-	const caesarOutput = $derived((decrypting ? caesarDecrypt : caesarEncrypt)(caesarText, key));
 
 	const latihan = startLatihan(latihanConfig, questions);
 	const answer = $derived(correctAnswer(latihan.pair));
@@ -95,10 +94,11 @@
 			<strong>Caesar Cipher</strong> (sifer anjakan) ialah sejenis
 			<em>Substitution cipher</em>: setiap abjad diganti dengan abjad lain. Bilangan anjakan ialah
 			<strong>kunci, K</strong>. Susunan abjad dianjakkan K tempat ke kanan, jadi apabila K = 5, A
-			menjadi V. Ubah kunci dan perhatikan jadualnya.
+			menjadi V. Ubah kunci dan perhatikan cakera serta jadualnya.
 		</p>
 
 		<div class="ink-card space-y-4 p-6">
+			<h3 class="text-lg font-semibold">Aktiviti 1: Hantar mesej rahsia (penyulitan)</h3>
 			<label class="block space-y-1">
 				<span class="block text-sm font-semibold">Kunci, K = {key}</span>
 				<input type="range" class="accent-primary w-full" min="0" max="25" bind:value={key} />
@@ -108,33 +108,20 @@
 				label="Abjad teks biasa dan abjad teks sifer"
 			/>
 			<p class="ink-muted text-center text-sm">Atas: teks biasa. Bawah: teks sifer.</p>
-
-			<div class="flex flex-wrap gap-2" role="group" aria-label="Proses">
-				<button
-					class="btn btn-sm {decrypting ? 'btn-outline' : 'btn-primary'}"
-					aria-pressed={!decrypting}
-					onclick={() => (decrypting = false)}
-				>
-					Penyulitan
-				</button>
-				<button
-					class="btn btn-sm {decrypting ? 'btn-primary' : 'btn-outline'}"
-					aria-pressed={decrypting}
-					onclick={() => (decrypting = true)}
-				>
-					Nyahsulit
-				</button>
-			</div>
 			<label class="block space-y-1">
-				<span class="block text-sm font-semibold">{decrypting ? 'Teks sifer' : 'Teks biasa'}</span>
+				<span class="block text-sm font-semibold">Teks biasa</span>
 				<input class="input w-full font-mono uppercase" maxlength="40" bind:value={caesarText} />
 			</label>
-			<div aria-live="polite">
-				<span class="block text-sm font-semibold">{decrypting ? 'Teks biasa' : 'Teks sifer'}</span>
-				<output class="bg-base-300 block min-h-12 rounded-xl p-3 font-mono text-lg break-words">
-					{caesarOutput}
-				</output>
-			</div>
+			<CaesarDisk {key} text={caesarText} />
+		</div>
+
+		<div class="ink-card space-y-4 p-6">
+			<h3 class="text-lg font-semibold">Aktiviti 2: Pecahkan mesej rahsia (nyahsulit)</h3>
+			<p>
+				Mesej apakah yang tersembunyi? Nyahsulit membaca cakera dari dalam ke luar: cari huruf sifer
+				pada gelang dalam, dan huruf asalnya ada di gelang luar.
+			</p>
+			<CaesarChallenge />
 		</div>
 		<p class="ink-muted leading-relaxed">
 			Perhatian: sesetengah soalan (termasuk dalam buku teks) menganjak ke arah bertentangan, iaitu
