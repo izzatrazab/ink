@@ -4,6 +4,7 @@
 	import AlphabetMap from '#lib/perwakilan-data/AlphabetMap.svelte';
 	import CaesarChallenge from '#lib/perwakilan-data/CaesarChallenge.svelte';
 	import CaesarDisk from '#lib/perwakilan-data/CaesarDisk.svelte';
+	import CaesarReel from '#lib/perwakilan-data/CaesarReel.svelte';
 	import ColumnarExplorer from '#lib/perwakilan-data/ColumnarExplorer.svelte';
 	import PigpenExplorer from '#lib/perwakilan-data/PigpenExplorer.svelte';
 	import PigpenText from '#lib/perwakilan-data/PigpenText.svelte';
@@ -122,6 +123,15 @@
 				pada gelang dalam, dan huruf asalnya ada di gelang luar.
 			</p>
 			<CaesarChallenge />
+		</div>
+
+		<div class="ink-card space-y-4 p-6">
+			<h3 class="text-lg font-semibold">Aktiviti 3: Gelendong sifer</h3>
+			<p>
+				Pilih kunci, kemudian gerakkan setiap lajur sehingga huruf di tengah menjadi huruf sifer.
+				Ingat arah buku teks: dengan K = 3, D menjadi A.
+			</p>
+			<CaesarReel />
 		</div>
 		<p class="ink-muted leading-relaxed">
 			Perhatian: sesetengah soalan (termasuk dalam buku teks) menganjak ke arah bertentangan, iaitu
