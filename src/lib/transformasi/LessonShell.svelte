@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { chapterHref, chapterLabel, chapterText, getChapter, sectionTitle } from '$lib/chapters';
 	import { reader } from '$lib/language.svelte';
 	import LanguageToggle from './LanguageToggle.svelte';
@@ -42,6 +43,8 @@
 	const title = $derived(sectionTitle(chapterMeta, number));
 	const headTitle = $derived(docTitle ?? `${number} ${title}`);
 
+	const isAsk = $derived(chapterMeta.subject === 'asas-sains-komputer');
+
 	$effect(() => {
 		document.documentElement.lang = chapterMeta.lang;
 	});
@@ -54,11 +57,21 @@
 
 <div
 	class="ink-lesson container mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-8 sm:py-16"
-	class:theme-ask={chapterMeta.subject === 'asas-sains-komputer'}
+	class:theme-ask={isAsk}
 >
 	<div class="flex items-start justify-between gap-4">
 		<div class="space-y-3">
-			<a href={chapterHref(chapterMeta)} class="btn btn-ghost btn-sm -ml-3">{t.allSections}</a>
+			{#if isAsk}
+				<div class="breadcrumbs text-sm">
+					<ul>
+						<li><a class="underline" href={resolve('/')}>InK</a></li>
+						<li><a class="underline" href={chapterHref(chapterMeta)}>{chapterMeta.title}</a></li>
+						<li aria-current="page">{number}</li>
+					</ul>
+				</div>
+			{:else}
+				<a href={chapterHref(chapterMeta)} class="btn btn-ghost btn-sm -ml-3">{t.allSections}</a>
+			{/if}
 			<hgroup class="space-y-2">
 				<p class="ink-eyebrow">{chapterLabel(chapterMeta)} · {chapterMeta.title}</p>
 				<h1 class="text-3xl font-bold sm:text-4xl">{number} {title}</h1>

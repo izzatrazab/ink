@@ -638,11 +638,84 @@ a.ink-card:hover {
 
 	--color-base-100: light-dark(#ffffff, #14272c);
 	--color-base-200: light-dark(#fbfcfa, #0e1c20);
-	--color-base-300: light-dark(#d8f5ef, #24424a);
+	--color-base-300: light-dark(#bfe3dc, #2c4f58);
+	--color-base-content: light-dark(#12343b, #eef7f6);
 	--color-primary: light-dark(#087f8c, #70d8c5);
 	--color-primary-content: light-dark(#ffffff, #06292f);
-	--color-secondary: light-dark(#075766, #70b9ea);
+	--color-secondary: light-dark(#075766, #a8e6da);
 	--color-secondary-content: light-dark(#ffffff, #06292f);
+	--radius-selector: 0.75rem;
+	--radius-field: 0.625rem;
+	--radius-box: 1.125rem;
+	--ask-muted: light-dark(#52616b, #a9bcc2);
+	--ask-aqua: light-dark(#d8f5ef, #17353a);
+	--ask-lilac: light-dark(#eae3fa, #27233f);
+	--ask-sky: light-dark(#dceffc, #162e40);
+}
+/* Studio components. */
+.theme-ask .ink-linear-gradient {
+	background: none;
+	-webkit-text-fill-color: currentColor;
+	color: var(--color-secondary);
+}
+.theme-ask h1,
+.theme-ask h2 {
+	color: var(--color-secondary);
+}
+.theme-ask .ink-muted {
+	color: var(--ask-muted);
+	opacity: 1;
+}
+.theme-ask .ink-card {
+	border-radius: var(--radius-box);
+}
+.theme-ask a.ink-card {
+	transition-duration: 0.2s;
+}
+/* Learning cards on the chapter landing: soft pastel fills, in turn. */
+.theme-ask nav li:nth-child(3n + 1) a.ink-card {
+	background-color: var(--ask-aqua);
+}
+.theme-ask nav li:nth-child(3n + 2) a.ink-card {
+	background-color: var(--ask-lilac);
+}
+.theme-ask nav li:nth-child(3n) a.ink-card {
+	background-color: var(--ask-sky);
+}
+/* The question card of a Latihan is an information surface. */
+.theme-ask figure > .ink-card {
+	background-color: var(--ask-sky);
+}
+/* Code panels: cipher text and anything else the machine writes. */
+.theme-ask output {
+	background-color: var(--ask-aqua);
+	border: 1px solid var(--color-base-300);
+	border-radius: var(--radius-field);
+	font-family: var(--font-mono);
+}
+/* Secondary buttons: pale mint with dark teal text. */
+.theme-ask .btn-outline {
+	background-color: var(--ask-aqua);
+	border-color: var(--color-base-300);
+	color: var(--color-secondary);
+}
+.theme-ask .btn-outline:hover {
+	border-color: var(--color-primary);
+}
+.theme-ask .btn:disabled {
+	background-color: color-mix(in oklab, var(--color-base-content) 10%, transparent);
+	border-color: transparent;
+	color: var(--ask-muted);
+}
+.theme-ask .btn {
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease;
+}
+/* Lime marks success; the tick and the word still say it without colour. */
+.theme-ask .alert-success {
+	--tone: #a3d977;
+	--on-tone: #12343b;
 }
 
 /* Home page: one panel per subject, each in its own design language
