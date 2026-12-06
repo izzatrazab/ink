@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Mangga">
+<rect width="160" height="160" fill="#1c2433"/>
+<path d="M54 74V56a26 26 0 0 1 52 0v18" fill="none" stroke="#8a97b0" stroke-width="10" stroke-linecap="round"/>
+<rect x="38" y="72" width="84" height="64" rx="12" fill="#7ee0b0"/>
+<circle cx="80" cy="98" r="9" fill="#1c2433"/>
+<rect x="76" y="104" width="8" height="18" rx="3" fill="#1c2433"/>
+</svg>

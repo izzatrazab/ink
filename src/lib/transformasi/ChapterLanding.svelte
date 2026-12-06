@@ -65,6 +65,7 @@
 							title={section.title}
 							description={section.description}
 							href={section.ready === false ? undefined : sectionHref(chapter, section)}
+							thumbnail={section.thumbnail}
 							outline={section.outline}
 							badge={t.comingSoon}
 						/>

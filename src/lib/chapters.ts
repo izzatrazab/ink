@@ -20,6 +20,8 @@ export interface SectionMeta {
 	title: string;
 	/** One-line summary shown on the chapter landing. */
 	description: string;
+	/** Square thumbnail shown at the left of the landing card, a path under `static/`. */
+	thumbnail?: string;
 	/** Headings the section will cover, in textbook order (the landing's outline). */
 	outline?: string[];
 	/** False while the section is only outlined and has no page yet. Defaults to true. */
@@ -230,6 +232,7 @@ export const chapters: Chapter[] = [
 			{
 				number: '2.1.1',
 				slug: '2-1-1',
+				thumbnail: '/thumbnails/perwakilan-data/2-1-1.svg',
 				title: 'Kriptografi dalam Pengkomputeran',
 				description: 'Maksud kriptografi dan mengapa ia penting.',
 				outline: ['Maksud kriptografi', 'Empat kepentingan keselamatan data']
@@ -237,6 +240,7 @@ export const chapters: Chapter[] = [
 			{
 				number: '2.1.2',
 				slug: '2-1-2',
+				thumbnail: '/thumbnails/perwakilan-data/2-1-2.svg',
 				title: 'Proses Sifer',
 				description: 'Teks biasa, teks sifer dan kunci.',
 				outline: ['Penyulitan', 'Nyahsulit', 'Sifer kunci simetri dan tidak simetri']
@@ -244,6 +248,7 @@ export const chapters: Chapter[] = [
 			{
 				number: '2.1.3',
 				slug: '2-1-3',
+				thumbnail: '/thumbnails/perwakilan-data/2-1-3.svg',
 				title: 'Kaedah Sifer',
 				description: 'Hasilkan dan terjemah mesej rahsia.',
 				outline: ['Reverse cipher', 'Substitution cipher', 'Transposition cipher']
@@ -251,6 +256,7 @@ export const chapters: Chapter[] = [
 			{
 				number: '2.1.4–2.1.6',
 				slug: '2-1-4',
+				thumbnail: '/thumbnails/perwakilan-data/2-1-4.svg',
 				title: 'Banding, Pilih dan Cipta Sifer',
 				description: 'Sifer mana yang sesuai untuk sesuatu situasi?',
 				outline: ['Membanding kaedah sifer', 'Memilih kaedah terbaik', 'Menyelesaikan masalah']

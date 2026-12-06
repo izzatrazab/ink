@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Membandingkan tiga sifer">
+<rect width="160" height="160" fill="#1c2433"/>
+<rect x="22" y="70" width="28" height="60" rx="6" fill="#8a97b0"/>
+<rect x="66" y="34" width="28" height="96" rx="6" fill="#7ee0b0"/>
+<rect x="110" y="86" width="28" height="44" rx="6" fill="#8a97b0"/>
+<path d="M72 20l8 9 14-16" fill="none" stroke="#f0b86e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

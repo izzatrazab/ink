@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Cakera sifer">
+<rect width="160" height="160" fill="#1c2433"/>
+<circle cx="80" cy="80" r="64" fill="none" stroke="#7ee0b0" stroke-width="14" stroke-dasharray="3 9.8"/>
+<circle cx="80" cy="80" r="40" fill="none" stroke="#f0b86e" stroke-width="14" stroke-dasharray="3 6.2"/>
+<circle cx="80" cy="80" r="14" fill="#e6ebf5"/>
+<path d="M80 6V26" stroke="#e6ebf5" stroke-width="5" stroke-linecap="round"/>
+</svg>
