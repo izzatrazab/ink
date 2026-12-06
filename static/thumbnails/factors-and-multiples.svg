@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Pokok faktor bagi 30">
+<rect width="400" height="200" fill="#F2CF74"/>
+<g stroke="#3b2f1a" stroke-width="3" stroke-linecap="round" fill="none">
+<path d="M200 56 L140 84M200 56 L260 84M140 128 L112 152M140 128 L168 152M260 128 L232 152M260 128 L288 152"/></g>
+<g font-family="Georgia, serif" font-weight="700" font-size="30" fill="#3b2f1a" text-anchor="middle" style="font-variant-numeric:lining-nums">
+<text x="200" y="40">30</text><text x="140" y="112">10</text><text x="260" y="112">5</text>
+<text x="108" y="184">2</text><text x="172" y="184">5</text><text x="228" y="184">3</text><text x="292" y="184">6</text></g>
+</svg>

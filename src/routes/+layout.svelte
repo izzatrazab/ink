@@ -68,6 +68,31 @@
 		</a>
 	</div>
 </div>
-<main class="w-full" style="display: flex; align-items: center; justify-content: center;">
-	{@render children()}
-</main>
+<div class="flex min-h-[calc(100dvh-4rem)] flex-col">
+	<main
+		class="w-full flex-1"
+		style="display: flex; align-items: flex-start; justify-content: center;"
+	>
+		{@render children()}
+	</main>
+	<footer class="border-base-300 bg-base-100 mt-16 border-t px-4 py-8 sm:px-8">
+		<div
+			class="flex flex-col gap-4 text-sm opacity-70 sm:flex-row sm:items-center sm:justify-between"
+		>
+			<p>
+				<span class="font-display text-primary text-lg font-bold">InK</span>
+				· Pelajaran KSSM yang interaktif.
+			</p>
+			<p>
+				<a
+					class="underline underline-offset-4"
+					href="https://github.com/izzatrazab/math-drill-generator"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Kod sumber di GitHub
+				</a>
+			</p>
+		</div>
+	</footer>
+</div>

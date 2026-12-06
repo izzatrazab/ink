@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Sifer Caesar: A menjadi D">
+<rect width="400" height="200" fill="#1c2433"/>
+<g font-family="ui-monospace, Menlo, monospace" font-size="34" font-weight="700" text-anchor="middle">
+<g fill="#7ee0b0"><text x="90" y="80">H</text><text x="150" y="80">A</text><text x="210" y="80">L</text><text x="270" y="80">O</text></g>
+<g fill="#f0b86e"><text x="90" y="160">K</text><text x="150" y="160">D</text><text x="210" y="160">O</text><text x="270" y="160">R</text></g></g>
+<g stroke="#8a97b0" stroke-width="2" stroke-dasharray="4 4"><path d="M90 92V132M150 92V132M210 92V132M270 92V132"/></g>
+<text x="335" y="118" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700" fill="#e6ebf5" text-anchor="middle">+3</text><text x="335" y="140" font-family="ui-monospace, Menlo, monospace" font-size="14" fill="#c3cde0" text-anchor="middle">anjak</text>
+</svg>

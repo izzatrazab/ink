@@ -56,6 +56,8 @@ export interface Chapter {
 	lang: Language;
 	title: string;
 	description: string;
+	/** Thumbnail shown on the home page card, a path under `static/`. */
+	thumbnail?: string;
 	/** Sections in textbook order. Empty while a chapter is only scaffolded. */
 	sections: SectionMeta[];
 	/** Mini-games, listed on the chapter's hub at `/<slug>/mini-games`. A chapter without any has no hub. */
@@ -68,6 +70,7 @@ export interface Chapter {
 export const chapters: Chapter[] = [
 	{
 		slug: 'factors-and-multiples',
+		thumbnail: '/thumbnails/factors-and-multiples.svg',
 		form: 1,
 		number: 2,
 		lang: 'en',
@@ -190,6 +193,7 @@ export const chapters: Chapter[] = [
 	},
 	{
 		slug: 'transformasi-isometri',
+		thumbnail: '/thumbnails/transformasi-isometri.svg',
 		form: 2,
 		number: 11,
 		lang: 'ms',
@@ -214,6 +218,7 @@ export const chapters: Chapter[] = [
 	},
 	{
 		slug: 'perwakilan-data',
+		thumbnail: '/thumbnails/perwakilan-data.svg',
 		subject: 'asas-sains-komputer',
 		form: 3,
 		number: 2,
