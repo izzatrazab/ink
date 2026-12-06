@@ -321,6 +321,7 @@ const ui = {
 	en: {
 		form: 'Form',
 		chapter: 'Chapter',
+		allChapters: '← All chapters',
 		allSections: '← All sections',
 		sectionList: 'Section list',
 		comingSoon: 'Coming soon',
@@ -337,6 +338,7 @@ const ui = {
 	ms: {
 		form: 'Tingkatan',
 		chapter: 'Bab',
+		allChapters: '← Semua bab',
 		allSections: '← Semua bahagian',
 		sectionList: 'Senarai bahagian',
 		comingSoon: 'Akan datang',

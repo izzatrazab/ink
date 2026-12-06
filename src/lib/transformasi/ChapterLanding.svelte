@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import SectionCard from '#lib/transformasi/SectionCard.svelte';
 	import {
 		chapterLabel,
@@ -31,6 +32,20 @@
 	class="container mx-auto max-w-2xl space-y-10 px-8 py-16"
 	class:theme-ask={chapter.subject === 'asas-sains-komputer'}
 >
+	<a href={resolve('/')} class="ink-eyebrow -mb-6 inline-block hover:underline">
+		{t.allChapters}
+	</a>
+
+	{#if chapter.thumbnail}
+		<img
+			src={chapter.thumbnail}
+			alt=""
+			width="400"
+			height="200"
+			class="bg-base-200 aspect-[5/2] w-full rounded-2xl object-cover"
+		/>
+	{/if}
+
 	<div class="flex items-start justify-between gap-4">
 		<hgroup class="space-y-2">
 			<p class="ink-eyebrow">{chapterLabel(chapter)}</p>
